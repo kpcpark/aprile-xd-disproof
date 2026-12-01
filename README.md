@@ -12,6 +12,7 @@ Formally verified in **Lean 4.36.0 + Mathlib4** (`11,509` total lines across `7`
 > Resolving Manuel Aprile's Cargèse 2022 Open Problem on Extended Formulation Dimension `xd(P, k)` (*11th Cargèse Workshop on Combinatorial Optimization*, Sept 20, 2022, p. 1, [`open-problems.pdf`](https://www.cargese.org/2022/open-problems.pdf)).
 
 - **Repository:** [`kpcpark/aprile-xd-disproof`](https://github.com/kpcpark/aprile-xd-disproof)
+- **Concept DOI (all versions):** [`10.5281/zenodo.24710807`](https://doi.org/10.5281/zenodo.24710807)
 - **Version DOI (`v1.0.0`):** [`10.5281/zenodo.24710808`](https://doi.org/10.5281/zenodo.24710808)
 
 ---
@@ -103,6 +104,7 @@ In the interest of complete scholarly transparency regarding attribution: explor
 ## 5. Citation
 
 - **Repository:** `https://github.com/kpcpark/aprile-xd-disproof`
+- **Concept DOI (all versions):** `https://doi.org/10.5281/zenodo.24710807`
 - **Version DOI (`v1.0.0`):** `https://doi.org/10.5281/zenodo.24710808`
 - **Primary Open-Problem Source:** Manuel Aprile, *11th Cargèse Workshop on Combinatorial Optimization: Open Problem Session* (Sept 20, 2022, p. 1, `https://www.cargese.org/2022/open-problems.pdf`).
 
