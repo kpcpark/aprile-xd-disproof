@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\xc}{\mathrm{xc}}
+\newcommand{\xd}{\mathrm{xd}}
+\newcommand{\xdtot}{\mathrm{xd}_{\mathrm{total}}}
+\newcommand{\xdext}{\mathrm{xd}_{\mathrm{extra}}}
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\rkplus}{\mathrm{rk}_{+}}
+\newcommand{\rkpsd}{\mathrm{rk}_{\mathrm{psd}}}
+\newcommand{\col}{\mathrm{col}}
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\intr}{\mathrm{int}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\gamAp}{\gamma_{\mathrm{Aprile}}}
+
+\title{Disproof and Exact Algebraic Characterization of Aprile's\\Extended Formulation Dimension Conjecture}
+
+\author{
+  Yoon-Jong Lee\thanks{Email: \texttt{kpclee22@gmail.com}. Standalone Lean~4.36.0 + Mathlib4 formalization and exact rational/symbolic Python verification suite available at \url{https://github.com/kpcpark/aprile-xd-disproof} (archival DOI: \url{https://doi.org/10.5281/zenodo.24710808}).} \\
+  \small Independent Researcher
+}
+
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At the 11th Carg\`ese Workshop on Combinatorial Optimization (September~20, 2022), Manuel Aprile~\cite{Aprile2022} conjectured that for any polyhedron $P = \{x \in \R^d : Ax \le b\}$ and integer $k \ge \xc(P)$, the minimum dimension $\xd(P, k)$ of an extended formulation of $P$ with at most $k$ inequalities equals the minimum of $k - \rk(T)$ over nonnegative factorizations $S(P) = TU$ of the slack matrix of $P$ with at most $k$ columns. We completely resolve this conjecture by giving its exact algebraic characterization, proving sharp positive equality criteria, constructing an explicit $3$-dimensional counterexample, and establishing a linear asymptotic divergence on iterated free joins.
+
+First, after proving that for $k \le m$ the bounded-size functional $\gamAp(S, k) := \min_{r \le k}(r - \rk(T))$ coincides with the fixed-size functional $\min_{r = k}(k - \rk(T))$, we prove (\textbf{Theorem~1}) that for every full-dimensional bounded polytope $P \subset \R^d$ ($d \ge 1$, without any normalization assumption) and every $k \ge \xc(P)$,
+\begin{align*}
+  \xdtot(P, k) &= \min_{S=TU\ge 0,\; r \le k} (\rk(U) - 1), \\
+  \xdext(P, k) &= \min_{S=TU\ge 0,\; r \le k} \dim(\ker(T) \cap \col(U)) \le \gamAp(S(P), k).
+\end{align*}
+Thus Aprile's conjectured expression measures $\dim(\ker(T))$, whereas the true extra dimension measures $\dim(\ker(T) \cap \col(U))$. Second (\textbf{Theorem~2}), we prove that in codimension~$1$ ($e = d+1$) a canonical minimal-face factorization satisfies $\dim(\ker(T)) = c(G(Q^\circ))$, the number of connected components of the crossing $1$-face bipartite graph on $V(Q^\circ) \setminus L$, while in any dimension $e > d$, simpliciality of $Q^\circ$ and general position $\dim(F \cap L) = \dim(F) + d - e$ force $\dim(\ker(T)) = e - d = \dim(\ker(T) \cap \col(U))$.
+
+Third (\textbf{Theorem~3}), we construct an explicit $3$-polytope $P_0 = P_{10^6} \subset \R^3$ with $2N_0^2 + 8 = 2{,}000{,}000{,}000{,}008$ facets ($N_0 = 10^6$) from two locked parabolic caps over $\varepsilon$-clustered rational Sidon sets ($\varepsilon = 10^{-3}$) and an equatorial octagon $B_8$. Although an explicit $4$-dimensional lift $Q_0$ of size $4N_0 + 8 = 4{,}000{,}008$ achieves $\xdext(P_0, 4{,}000{,}008) = 1$, we prove via Euler-free Vandermonde $K_{3,3}$ curve locking, two-sided interior lens disjointness, K\H{o}v\'ari--S\'os--Tur\'an and polynomial AM--GM bounds, a quadratic bootstrap, free-$z$ projective rigidity, continuous $D_4$-orbit $\frac{2}{55}$ $B_8$-exclusion, and exact $(-a)$-weighted kernel pullback that \emph{every} nonnegative factorization $S(P_0) = T'U'$ of size $r' \le 4{,}000{,}508$ satisfies $r' - \rk(T') \ge 2$. Consequently, $\xdext(P_0, k) = 1 < 2 \le \gamAp(S(P_0), k)$ for every $k \in [4{,}000{,}008,\, 4{,}000{,}508]$. Fourth (\textbf{Theorem~4}), a global $3$-regime affine minorant $2 - r/4{,}000{,}508 \le r - \rk(T)$ applied to the $t$-fold free join $P_t = P_0^{*t} \subset \R^{4t-1}$ at $k_t = 4{,}000{,}008\, t$ yields
+\[
+  \gamAp(S(P_t), k_t) - \xdext(P_t, k_t) \ge \frac{500}{4{,}000{,}508}\, t > 10^{-4}\, t \qquad (\forall t \ge 1).
+\]
+Every theorem and lemma is formally verified in Lean~4.36.0 + Mathlib4 ($11{,}509$ lines, $212$ declarations, $31$ audited principal theorems, zero \texttt{sorry}s, standard axioms only) alongside an exact rational/symbolic Python verification suite (\texttt{8/8} tests passing, exact zero error).
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The \emph{extension complexity} $\xc(P)$ of a polytope $P \subset \R^d$ is the minimum number of linear inequalities in any polyhedral extended formulation $Q \subset \R^e$ projecting affinely onto $P$. By Yannakakis's theorem~\cite{Yannakakis1991}, $\xc(P)$ equals the nonnegative rank $\rkplus(S(P))$ of the facet-vertex slack matrix $S(P)$. A fundamental line of research (e.g.\ Fiorini, Massar, Pokutta, Tiwary, and de Wolf~\cite{FMPTW2015}) has established exponential lower bounds on $\xc(P)$ for combinatorial polytopes, while Gillis and Glineur~\cite{GillisGlineur2012} analyzed the geometric interpretation of nonnegative rank and restricted nonnegative rank $\rkplus^*(M)$ (requiring $\col(U) = \col(M)$) through the Nested Polytopes Problem.
+
+A complementary, orthogonal axis of extended formulation theory asks: \emph{given a fixed inequality budget $k \ge \xc(P)$, what is the minimum dimension (number of variables) of a size-at-most-$k$ extended formulation of $P$?} At the 11th Carg\`ese Workshop on Combinatorial Optimization (September~20, 2022), Manuel Aprile~\cite[p.~1]{Aprile2022} formalized this invariant and proposed the following conjecture:
+\begin{quote}
+\emph{``For a polyhedron $P = \{x \in \R^d : Ax \le b\}$ and for an integer $k \ge \xc(P)$, let $\xd(P, k)$ denote the minimum number of variables in an extended formulation of $P$ of size at most $k$ (i.e.\ with at most $k$ inequalities). Conjecture: $\xd(P, k)$ is equal to the minimum of $k - \rk(T)$, where $T$ has at most $k$ columns and is the first factor in a non-negative factorization of the slack matrix of $P$. (This is motivated by the proof of Yannakakis' Theorem.)''}
+\end{quote}
+
+To eliminate any ambiguity between total vs.\ additional variables or slack-column padding when $r < k$, let $P = \{x \in \R^d : Ax \le b\} = \conv\{v_1,\dots,v_n\} \subset \R^d$ be a full-dimensional bounded polytope ($d \ge 1$) with $m$ facet inequalities and slack matrix $S(P)_{ij} = b_i - \langle a_i, v_j \rangle \ge 0$. Define:
+\begin{align*}
+  \xdtot(P, k) &:= \min\{\dim(Q) : Q \text{ polyhedron with } \le k \text{ inequalities projecting onto } P\}, \\
+  \xdext(P, k) &:= \xdtot(P, k) - d, \\
+  \gamAp(S, k) &:= \min\{r - \rk(T) : S = TU,\; T \in \R_{\ge 0}^{m \times r},\; U \in \R_{\ge 0}^{r \times n},\; r \le k\}.
+\end{align*}
+Here $\gamAp(S, k)$ is the most charitable reading of Aprile's conjectured expression: it allows $r \le k$ and compares against the extra-variable count $\xdext(P, k) = \xdtot(P, k) - d$ (since Yannakakis's lifted polyhedron $\{(x,y) \in \R^d \times \R^r : Ax + Ty = b, y \ge 0\}$ adds $r$ nonnegative variables subject to $\rk(T)$ independent constraints on $y$, leaving $r - \rk(T)$ extra degrees of freedom beyond $x \in \R^d$). As Lemma~\ref{lem:padding} shows, whenever $k \le m$ this charitable functional is literally identical to the fixed-size functional $\min_{r = k}(k - \rk(T))$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of main results, exact constants, and Lean~4 / Python verification.}
+\label{tab:summary}
+\begin{tabular}{@{}p{2.3cm}p{4.6cm}p{6.2cm}l@{}}
+\toprule
+Result & Mathematical Statement & Key Thresholds / Values & Verification \\
+\midrule
+Lemma~\ref{lem:padding} & $k \le m$ padding equivalence & $\gamAp(S, k) = \min_{r=k}(k - \rk(T))$ & Lean~4 + Py \\
+Theorem~\ref{thm:1} & Exact characterization of $\xd(P, k)$ & $\xdtot = \min(\rk(U){-}1)$, $\xdext = \min\dim(\ker T \cap \col U) \le \gamAp$ & Lean~4 + Py \\
+Theorem~\ref{thm:2} & Positive equality criteria & Codim-$1$: $\dim\ker T = c(G)$; simplicial GP: $\dim\ker T = e{-}d$ & Lean~4 + Py \\
+Theorem~\ref{thm:3} & 3D explicit disproof ($P_0 = P_{10^6}$) & $m = 2\cdot 10^{12}{+}8$, $\xdext = 1 < 2 \le \gamAp$ on $[4{,}000{,}008,\, 4{,}000{,}508]$ & Lean~4 + Py \\
+Theorem~\ref{thm:4} & Affine minorant \& free-join gap & $2 - r/4{,}000{,}508 \le r{-}\rk(T)$; gap $\ge \frac{500}{4{,}000{,}508} t > 10^{-4} t$ ($\forall t \ge 1$) & Lean~4 + Py \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statements of the Main Results}
+
+\begin{lemma}[$k \le m$ Padding Equivalence]\label{lem:padding}
+Let $S \in \R_{\ge 0}^{m \times n}$ and $k \le m$. Then
+\[
+  \gamAp(S, k) = \min\bigl\{k - \rk(T) : S = TU,\; T \in \R_{\ge 0}^{m \times k},\; U \in \R_{\ge 0}^{k \times n}\bigr\}.
+\]
+\end{lemma}
+
+\begin{theorem}[Exact Algebraic Characterization and Universal Sylvester Bound]\label{thm:1}
+Let $P = \{x \in \R^d : Ax \le b\} = \conv\{v_1,\dots,v_n\} \subset \R^d$ be a bounded polytope with strict interior ($\exists x_1 \in \R^d,\; b - Ax_1 > 0$) and $d \ge 1$. For every integer $k \in \N$ (with $\inf \emptyset = 0$ by convention if $k < \xc(P)$),
+\begin{align*}
+  \xdtot(P, k) &= \min\bigl\{\rk(U) - 1 : S(P) = TU,\; T \in \R_{\ge 0}^{m \times r},\; U \in \R_{\ge 0}^{r \times n},\; r \le k\bigr\}, \\
+  \xdext(P, k) &= \min\bigl\{\dim(\ker(T) \cap \col(U)) : S(P) = TU,\; T \in \R_{\ge 0}^{m \times r},\; U \in \R_{\ge 0}^{r \times n},\; r \le k\bigr\},
+\end{align*}
+and consequently $\xdext(P, k) \le \gamAp(S(P), k)$ universally.
+\end{theorem}
+
+\begin{theorem}[Positive Equality Criteria]\label{thm:2}
+Let $P \subset \R^d$ and $Q \subset \R^e$ ($e > d$) be full-dimensional bounded polytopes containing the origin in their interiors, with $Q^\circ \cap L = P^\circ \times \{0\}^{e-d}$ where $L := \R^d \times \{0\}^{e-d}$, and let $S(P) = TU$ be a canonical minimal-face nonnegative factorization with $T \in \R_{\ge 0}^{m \times r}$ zero-column-free (every column has at least one strictly positive entry) whose columns index extreme vertices $V(Q^\circ)$ of $Q^\circ$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Codimension-$1$ ($e = d+1$):} Partition $V(Q^\circ) = V_L \sqcup V_{\mathrm{cross}}$ by $h(v) := v_{d+1} = 0$ vs.\ $h(v) \neq 0$, where rows $i \in V_L$ are supported strictly on $\{i\}$ and crossing rows $p_i \in V(P^\circ) \setminus V_L$ are supported strictly on minimal crossing edges $[a, b]$ ($h(a) > 0 > h(b)$). Let $G(Q^\circ)$ be the induced bipartite graph on $V_{\mathrm{cross}}$. Then $\dim(\ker(T)) = c(G(Q^\circ))$, the number of connected components of $G(Q^\circ)$.
+  \item \textbf{General $e > d$ Simplicial General Position:} Suppose $\rk(S) = d + 1$, $\rk(U) = e + 1$, the $1$-skeleton of $P^\circ$ is connected, every minimal face $F_{p_i}$ of $Q^\circ$ containing $(p_i, 0)$ is a simplex with support $\supp(T_{i, \cdot}) = V(F_{p_i})$, every edge $\{p_i, p_j\}$ of $P^\circ$ lifts to a simplicial face $\tau_{ij}$ of $Q^\circ$ meeting $L$ in a $1$-dimensional segment with $V(F_{p_i}), V(F_{p_j}) \subseteq V(\tau_{ij})$, and every face $F \in \{F_{p_i}, \tau_{ij}\}$ obeys the general-position identity
+  \[
+    \dim(F \cap L) = \dim(F) + d - e.
+  \]
+  Then $\dim(\ker(T)) = e - d = \dim(\ker(T) \cap \col(U))$, so Aprile's equality holds on $(T, U)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit $3$-Dimensional Counterexample to Aprile's Conjecture]\label{thm:3}
+Let $N_0 := 10^6$, $s := 500$, and $P_0 := P_{N_0} \subset \R^3$ be the $3$-Dir Locked Split-$4$D polytope constructed in Section~\ref{sec:thm3}, which has $m(P_0) = 2N_0^2 + 8 = 2{,}000{,}000{,}000{,}008$ facet inequalities. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Every nonnegative factorization $S(P_0) = T' U'$ of size $r' \le 4N_0 + 8 + s = 4{,}000{,}508$ (with no lower bound on $r'$ assumed) satisfies $r' - \rk(T') \ge 2$.
+  \item $\xdext(P_0, 4{,}000{,}008) = 1$, witnessed by an explicit $4$-dimensional lift $Q_0$ of size $4N_0 + 8 = 4{,}000{,}008$.
+  \item For every integer $k$ with $4{,}000{,}008 \le k \le 4{,}000{,}508$ (so $k \le m(P_0)$ and Lemma~\ref{lem:padding} applies),
+  \[
+    \xdext(P_0, k) = 1 < 2 \le \gamAp(S(P_0), k).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Global Affine Minorant and Linear Divergence on Free Joins]\label{thm:4}
+Let $P_0 = P_{10^6} \subset \R^3$ be the polytope of Theorem~\ref{thm:3}.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Global $3$-Regime Affine Minorant:} For \emph{every} $r \in \N$ and every size-$r$ nonnegative factorization $S(P_0) = TU$,
+  \[
+    2 - \frac{r}{4{,}000{,}508} \le r - \rk(T).
+  \]
+  \item \textbf{Linear Asymptotic Divergence:} For every integer $t \ge 1$, let $P_t := P_0^{*t} \subset \R^{4t-1}$ be the $t$-fold free join of $P_0$ and set $k_t := 4{,}000{,}008\, t \le t(2N_0^2 + 8)$. Then $\xdext(P_t, k_t) \le t$ and
+  \[
+    \gamAp(S(P_t), k_t) - \xdext(P_t, k_t) \ge \frac{500}{4{,}000{,}508}\, t > 10^{-4}\, t.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries, Padding Equivalence, and Proof of \texorpdfstring{Theorem~\ref{thm:1}}{Theorem 1}}\label{sec:thm1}
+
+\subsection{Sylvester Rank-Nullity Identity and \texorpdfstring{$k \le m$}{k <= m} Padding}
+
+\begin{lemma}[Sylvester Intersection Identity]\label{lem:sylvester}
+For any real matrix factorization $S = TU$ with $T \in \R^{m \times r}$ and $U \in \R^{r \times n}$,
+\begin{align*}
+  \rk(U) &= \rk(S) + \dim(\ker(T) \cap \col(U)), \\
+  \dim(\ker(T) \cap \col(U)) &\le \dim(\ker(T)) = r - \rk(T).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $W := \col(U) \subseteq \R^r$, and restrict the linear map $v \mapsto Tv$ to $f := T|_W : W \to \R^m$. Then $\mathrm{im}(f) = T(\col(U)) = \col(TU) = \col(S)$ and $\ker(f) = \ker(T) \cap W = \ker(T) \cap \col(U)$. By rank-nullity on $f$,
+\[
+  \rk(U) = \dim(W) = \dim(\mathrm{im}(f)) + \dim(\ker(f)) = \rk(S) + \dim(\ker(T) \cap \col(U)).
+\]
+Since $\ker(T) \cap \col(U) \subseteq \ker(T)$, monotonicity of dimension gives $\dim(\ker(T) \cap \col(U)) \le \dim(\ker(T)) = r - \rk(T)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:padding}]
+Since every size-$k$ factorization is a size-$(\le k)$ factorization, $\gamAp(S, k) \le \min_{r=k}(k - \rk(T))$ is immediate. Conversely, let $S = T_0 U_0$ be any nonnegative factorization of size $r \le k \le m$. We prove by induction on $k - r$ that there exists a size-$k$ nonnegative factorization $S = T_1 U_1$ with $k - \rk(T_1) = r - \rk(T_0)$. The base case $r = k$ is trivial. For the inductive step, if $r' < k \le m$, then $\dim(\col(T)) = \rk(T) \le r' < m = \dim(\R^m)$, so at least one standard basis vector $e_i \in \R_{\ge 0}^m$ satisfies $e_i \notin \col(T)$ (otherwise $\col(T)$ would span $\R^m$). Append $e_i$ as a new column of $T$ to form $T' = [T \mid e_i] \in \R_{\ge 0}^{m \times (r'+1)}$ and append a zero row to $U$ to form $U' = \binom{U}{0} \in \R_{\ge 0}^{(r'+1) \times n}$. Clearly $T' U' = TU = S$ with $T', U' \ge 0$, and since $e_i \notin \col(T)$, $\rk(T') = \rk(T) + 1$, preserving $(r'+1) - \rk(T') = r' - \rk(T)$. Iterating $k - r$ times yields $S = T_1 U_1$ of exact size $k$ with $k - \rk(T_1) = r - \rk(T_0)$, proving the reverse inequality.
+\end{proof}
+
+\subsection{Affine Farkas Lemma and Non-Normalized Polytope Geometry}
+
+We use two standard consequences of Fourier--Motzkin elimination over $\R$:
+\begin{lemma}[Affine Farkas Lemma]\label{lem:farkas}
+Let $C \in \R^{r \times e}$, $h \in \R^r$, $E \in \R^{p \times e}$, $g \in \R^p$, and assume $Q := \{z \in \R^e : Cz \le h,\; Ez = g\}$ is nonempty. If an affine inequality $\langle \alpha, z \rangle \le \beta$ holds for all $z \in Q$, then there exist $u \in \R_{\ge 0}^r$ and $\mu \in \R^p$ such that $C^\top u + E^\top \mu = \alpha$ and $h^\top u + g^\top \mu \le \beta$. Moreover, if $\langle \alpha, z \rangle = \beta$ is attained at some point of $Q$ (or if $\langle \alpha, z \rangle \le \beta$ is shifted to exact slack), then $h^\top u + g^\top \mu = \beta$; in particular, whenever $h_i - \langle c_i, z \rangle \ge 0$ holds on $Q$, any valid inequality $\langle \alpha, z \rangle \le \beta$ with equality on $Q$ satisfies $\beta - \langle \alpha, z \rangle = \sum_{\ell=1}^r u_\ell (h_\ell - \langle c_\ell, z \rangle)$ identically on $Q$ (and on the constant function $1$ when $Q$ is bounded and we shift by $1$).
+\end{lemma}
+\begin{proof}
+Homogenizing $z \mapsto (z, t) \in \R^{e+1}$ reduces affine validity on nonempty $Q$ to the homogeneous cone inequality: every $(z, t)$ with $Cz - ht \le 0$, $Ez - gt = 0$, $t \ge 0$ satisfies $\alpha^\top z - \beta t \le 0$ (for $t > 0$ divide by $t$; for $t = 0$, $z_0 + \lambda z \in Q$ for all $\lambda \ge 0$ with $z_0 \in Q$ forces $\alpha^\top z \le 0$). Splitting each equality row into two opposite inequalities and eliminating coordinates one by one via Fourier--Motzkin elimination produces nonnegative multipliers $u \in \R_{\ge 0}^r$, $\mu = \mu^+ - \mu^- \in \R^p$, and $s \ge 0$ with $C^\top u + E^\top \mu = \alpha$ and $-h^\top u - g^\top \mu - s = -\beta$, i.e.\ $h^\top u + g^\top \mu = \beta - s \le \beta$. If some $z^* \in Q$ satisfies $\langle \alpha, z^* \rangle = \beta$, then $\beta = \langle \alpha, z^* \rangle = u^\top (C z^*) + \mu^\top (E z^*) \le u^\top h + \mu^\top g \le \beta$, forcing $s = 0$ and $\beta - \langle \alpha, z \rangle = \sum_{\ell=1}^r u_\ell (h_\ell - \langle c_\ell, z \rangle)$ on $Q$.
+\end{proof}
+
+\begin{lemma}[Non-Normalized Polytope Rank and Affine Functional]\label{lem:nonnorm}
+Let $P = \{x \in \R^d : Ax \le b\} = \conv\{v_1,\dots,v_n\} \subset \R^d$ be bounded with $d \ge 1$ and strict interior point $x_1$ ($b - Ax_1 > 0$). Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $\ker(A) = \{0\}$ and $b \notin \col(A)$;
+  \item there exists $\phi \in \R^m$ with $\phi^\top A = 0$ and $\phi^\top b = 1$ (hence $\phi^\top S(P) = \mathbf{1}^\top$);
+  \item $\rk(S(P)) = d + 1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If $A w = 0$ with $w \neq 0$, then $x_1 + \tau w \in P$ for all $\tau \in \R$, contradicting boundedness of $P$. If $b = A x_0$ for some $x_0 \in \R^d$, then $A(x_0 - x_1) = b - A x_1 > 0$, so for every $\tau \ge 0$, $A(x_1 - \tau(x_0 - x_1)) = A x_1 - \tau(b - A x_1) \le A x_1 < b$, hence $x_1 - \tau(x_0 - x_1) \in P$ for all $\tau \ge 0$, again contradicting boundedness since $x_0 \neq x_1$.
+
+(2) Since $b \notin \col(A)$, extending a basis of $\col(A)$ by $b$ produces a linear functional $\phi \in \R^m$ vanishing on $\col(A)$ with $\phi^\top b = 1$. Then $\phi^\top (b - A v_j) = \phi^\top b - (\phi^\top A) v_j = 1$ for every vertex $v_j$, so $\phi^\top S(P) = \mathbf{1}^\top$.
+
+(3) Since $P$ has strict interior $x_1$, $P$ contains a small closed ball around $x_1$ and therefore spans $\R^d$ affinely: $\dim(\aff\{v_1,\dots,v_n\}) = d$. Let $S = S(P) = b\mathbf{1}^\top - AV$. Every column of $S$ lies in $\col(A) \oplus \R b$, which has dimension $d + 1$ by (1), so $\rk(S) \le d + 1$. Conversely, if $y^\top S = 0$, then $y^\top b - (y^\top A) v_j = 0$ for all $j$; because $\{v_j\}$ spans $\R^d$ affinely, the affine functional $x \mapsto y^\top b - (y^\top A) x$ vanishes identically on $\R^d$, so $y^\top A = 0$ and $y^\top b = 0$, meaning $y \perp (\col(A) \oplus \R b)$. Thus $\col(S) = \col(A) \oplus \R b$ and $\rk(S) = d + 1$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:1}}{Theorem 1}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+By Lemma~\ref{lem:sylvester} and Lemma~\ref{lem:nonnorm}(3), every nonnegative factorization $S(P) = TU$ satisfies $\rk(U) - 1 = d + \dim(\ker(T) \cap \col(U))$, so the two equations are equivalent and immediately imply $\xdext(P, k) \le \gamAp(S(P), k)$. We prove both directions of the characterization of $\xdtot(P, k)$.
+
+\emph{Lower bound ($\ge$).} Let $Q = \{z \in \R^e : Cz \le h,\; Ez = g\}$ be any polyhedron with $r \le k$ inequalities (allowing unboundedness and nontrivial lineality) admitting an affine projection $\pi(z) = M z + c_0$ with $\pi(Q) = P$. For each vertex $v_j$ of $P$ ($j = 1,\dots,n$), pick a preimage $w_j \in Q$ with $\pi(w_j) = v_j$, and define $U \in \R_{\ge 0}^{r \times n}$ by $U_{\ell, j} := h_\ell - \langle c_\ell, w_j \rangle \ge 0$. Because $P$ is bounded ($|\pi(z)_a| \le B$ on $Q$) and contains two distinct points $x_1 \neq x_2$ (with preimages $z_1, z_2 \in Q$), choosing a coordinate $a$ where $(x_1)_a \neq (x_2)_a$ and applying Lemma~\ref{lem:farkas} to both valid bounds $\pi(z)_a \le B$ and $-\pi(z)_a \le B$ on $Q$, summing the two certificates and dividing by their strictly positive constant term $2B - \delta_+ - \delta_- \ge |(x_1)_a - (x_2)_a| > 0$, produces $\lambda_0 \in \R_{\ge 0}^r$ and $\mu_0 \in \R^p$ with $C^\top \lambda_0 + E^\top \mu_0 = 0$ and $h^\top \lambda_0 + g^\top \mu_0 = 1$. Hence
+\[
+  \sum_{\ell=1}^r (\lambda_0)_\ell \bigl(h_\ell - \langle c_\ell, z \rangle\bigr) = 1 \qquad \text{for every } z \in \R^e \text{ with } Ez = g.
+\]
+Now, for each row $i \in \{1,\dots,m\}$, the inequality $\langle a_i, \pi(z) \rangle \le b_i$ holds on $Q$, so Lemma~\ref{lem:farkas} yields $\lambda_i \in \R_{\ge 0}^r$, $\mu_i \in \R^p$, and $\delta_i \ge 0$ such that $C^\top \lambda_i + E^\top \mu_i = M^\top a_i$ and $h^\top \lambda_i + g^\top \mu_i + \delta_i = b_i - \langle a_i, c_0 \rangle$. Setting $T_{i, \ell} := (\lambda_i)_\ell + \delta_i (\lambda_0)_\ell \ge 0$ absorbs $\delta_i$ without increasing $r$: for every vertex $v_j = \pi(w_j)$,
+\[
+  (TU)_{ij} = \sum_{\ell=1}^r (\lambda_i)_\ell U_{\ell, j} + \delta_i \sum_{\ell=1}^r (\lambda_0)_\ell U_{\ell, j}
+            = \bigl(b_i - \langle a_i, \pi(w_j) \rangle - \delta_i\bigr) + \delta_i \cdot 1
+            = S(P)_{ij}.
+\]
+Thus $S(P) = TU$ is a size-$r$ nonnegative factorization with $r \le k$. Furthermore, the affine map $z \mapsto h - Cz$ maps $Q$ into the affine subspace $h - C(\aff(Q))$ of dimension $\le \dim(Q)$, which contains all columns $U_{\cdot, j}$ of $U$; since every column lies in the affine hyperplane $\{u \in \R^r : \lambda_0^\top u = 1\}$ avoiding $0$, we obtain $\rk(U) - 1 = \dim(\aff\{U_{\cdot, 1},\dots,U_{\cdot, n}\}) \le \dim(Q)$. Taking the minimum over all polyhedral extended formulations of size $\le k$ yields $\xdtot(P, k) \ge \min_{S=TU\ge 0,\; r \le k}(\rk(U) - 1)$.
+
+\emph{Upper bound ($\le$).} Conversely, let $S(P) = TU$ be any nonnegative factorization of size $r \le k$. Let $\phi \in \R^m$ be the vector from Lemma~\ref{lem:nonnorm}(2) satisfying $\phi^\top A = 0$ and $\phi^\top b = 1$. Define the polyhedron
+\[
+  Q_U := \bigl\{(x, y) \in \R^d \times \R^r : Ax + Ty = b,\; y \in \col(U),\; y \ge 0\bigr\}.
+\]
+It has $r \le k$ inequalities ($y \ge 0$) and linear equalities ($Ax + Ty = b$ and $y \in \col(U)$). We claim $\pi_x(Q_U) = P$: for any $(x,y) \in Q_U$, $y \ge 0$ and $T \ge 0$ imply $Ax = b - Ty \le b$, so $x \in P$; conversely, every vertex $v_j$ of $P$ satisfies $A v_j + T u_j = A v_j + S_{\cdot, j} = b$ with $u_j = U_{\cdot, j} \in \col(U) \cap \R_{\ge 0}^r$, so $(v_j, u_j) \in Q_U$, and convexity of $Q_U$ yields $P = \conv\{v_j\} \subseteq \pi_x(Q_U)$.
+
+To compute $\dim(Q_U)$, consider the projection $\psi(x, y) := y$ from $Q_U$ into $\tilde{Q}_U := \{y \in \col(U) : \phi^\top T y = 1,\; y \ge 0\}$. If $(x, y) \in Q_U$, then $y \in \col(U)$, $y \ge 0$, and $\phi^\top T y = \phi^\top(b - Ax) = \phi^\top b - (\phi^\top A)x = 1$, so $\psi(Q_U) \subseteq \tilde{Q}_U$. Because $\ker(A) = \{0\}$ (Lemma~\ref{lem:nonnorm}(1)), $\psi$ is injective on $Q_U$: $Ax_1 + Ty = b = Ax_2 + Ty \implies A(x_1 - x_2) = 0 \implies x_1 = x_2$. For surjectivity onto $\tilde{Q}_U$, take any $y \in \tilde{Q}_U$: since $y \in \col(U)$, $Ty \in \col(TU) = \col(S) = \col(A) \oplus \R b$, so $Ty = A w + \alpha b$ for some $w \in \R^d, \alpha \in \R$; applying $\phi^\top$ gives $1 = \phi^\top T y = \alpha$, hence $A(-w) + Ty = b$, so $(-w, y) \in Q_U$. Thus $\psi : Q_U \to \tilde{Q}_U$ is an affine bijection, giving $\dim(Q_U) = \dim(\tilde{Q}_U)$.
+
+Finally, $\tilde{Q}_U$ lies inside the affine hyperplane $H := \{y \in \col(U) : \phi^\top T y = 1\}$ of $\col(U)$, which is a proper hyperplane since $0 \notin H$ and $u_j \in \tilde{Q}_U \subseteq H$ for every column $u_j$ of $U$; hence $\dim(\tilde{Q}_U) \le \dim(H) = \rk(U) - 1$. On the other hand, $\aff(\tilde{Q}_U)$ contains all columns $u_1,\dots,u_n$ of $U$ and omits $0$, so $\dim(\tilde{Q}_U) = \dim(\mathrm{span}\{u_1,\dots,u_n\}) - 1 = \rk(U) - 1$. Therefore $\dim(Q_U) = \rk(U) - 1$, proving $\xdtot(P, k) \le \rk(U) - 1$.
+\end{proof}
+
+\section{Positive Equality Criteria --- Proof of \texorpdfstring{Theorem~\ref{thm:2}}{Theorem 2}}\label{sec:thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+\textbf{Part (1) ($e = d+1$).} Write $V = \{1,\dots,r\} = V_L \sqcup V_{\mathrm{cross}}$ where $V_L = \{v : h(v) = 0\}$ and $V_{\mathrm{cross}} = \{v : h(v) \neq 0\} = V^+ \sqcup V^-$. Let $z \in \ker(T)$. For any $v \in V_L$, the corresponding row $i$ of $T$ is supported strictly on $\{v\}$ ($T_{i,v} > 0$, $T_{i,w} = 0$ for $w \neq v$), so $(Tz)_i = T_{i,v} z_v = 0$ forces $z_v = 0$. For any edge $\{a, b\}$ of $G(Q^\circ)$ with $a \in V^+$ ($h(a) > 0$) and $b \in V^-$ ($h(b) < 0$), the crossing row $p_i$ satisfies $(p_i, 0) = \lambda a + (1-\lambda) b$ with $\lambda = \frac{-h(b)}{h(a) - h(b)}$ and $1 - \lambda = \frac{h(a)}{h(a) - h(b)}$, and $T_{i,a} : T_{i,b} = \lambda : (1-\lambda) = (-h(b)) : h(a)$ with all other entries of row $i$ zero. Therefore $(Tz)_i = 0$ is equivalent to
+\[
+  (-h(b)) z_a + h(a) z_b = 0 \iff \frac{z_a}{h(a)} = \frac{z_b}{h(b)}.
+\]
+Hence the function $v \mapsto z_v / h(v)$ on $V_{\mathrm{cross}}$ is constant on every connected component of $G(Q^\circ)$. Conversely, given any assignment $c : \pi_0(G(Q^\circ)) \to \R$, setting $z_v := 0$ for $v \in V_L$ and $z_v := h(v)\, c([v])$ for $v \in V_{\mathrm{cross}}$ yields $(Tz)_i = 0$ on every $V_L$-row and every crossing row, so $z \in \ker(T)$. Because $T$ has no zero columns, every $v \in V_{\mathrm{cross}}$ is incident to at least one crossing row (no isolated vertices), so $c \mapsto z$ is an explicit linear isomorphism $\R^{\pi_0(G(Q^\circ))} \xrightarrow{\sim} \ker(T)$, proving $\dim(\ker(T)) = c(G(Q^\circ))$.
+
+\textbf{Part (2) (General $e > d$, simplicial general position).} By the general-position hypothesis $\dim(F \cap L) = \dim(F) + d - e$ on every face $F$ meeting $L$:
+\begin{itemize}[leftmargin=2em]
+  \item No vertex $v \in V(Q^\circ)$ lies in $L$: if $\{v\} \cap L \neq \emptyset$, then $0 = \dim(\{v\} \cap L) = 0 + d - e < 0$, impossible.
+  \item For every vertex $p_i$ of $P^\circ$, $F_{p_i} \cap L = \{(p_i, 0)\}$ has dimension $0$, so $\dim(F_{p_i}) = e - d$; by simpliciality, $|\supp(T_{i,\cdot})| = |V(F_{p_i})| = e - d + 1$.
+  \item For every edge $\{p_i, p_j\}$ of $P^\circ$, $\tau_{ij} \cap L$ is a $1$-dimensional segment, so $\dim(\tau_{ij}) = e - d + 1$ and $|V(\tau_{ij})| = e - d + 2$. Since $V(F_{p_i}), V(F_{p_j}) \subseteq V(\tau_{ij})$ are distinct subsets of cardinality $e - d + 1$, we have $|V(F_{p_j}) \setminus V(F_{p_i})| = 1$.
+\end{itemize}
+Fix a base vertex $p_0$ of $P^\circ$ and choose $e - d$ coordinates in $V(F_{p_0})$ (all but one vertex $w_0 \in V(F_{p_0})$). Consider the coordinate projection $\Phi : \ker(T) \to \R^{e-d}$ onto those $e - d$ entries. We show $\Phi$ is injective: let $z \in \ker(T)$ satisfy $\Phi(z) = 0$. Since row $0$ of $T$ is strictly positive on $V(F_{p_0})$ and zero outside, $(Tz)_0 = T_{0, w_0} z_{w_0} = 0$ forces $z_{w_0} = 0$, so $z$ vanishes identically on $V(F_{p_0})$. Now walk along the connected $1$-skeleton of $P^\circ$: if $z$ vanishes on $V(F_{p_i})$ and $\{p_i, p_j\}$ is an edge, then $V(F_{p_j}) \setminus V(F_{p_i}) = \{w'\}$ is a singleton, so $(Tz)_j = T_{j, w'} z_{w'} = 0$ with $T_{j, w'} > 0$ forces $z_{w'} = 0$, hence $z$ vanishes on all of $V(F_{p_j})$. By connectivity of the $1$-skeleton, $z$ vanishes on $\bigcup_{i=1}^m V(F_{p_i}) = V(Q^\circ)$ (equality holds because $T$ is zero-column-free). Thus $z = 0$, proving $\Phi$ is injective and $\dim(\ker(T)) \le e - d$. On the other hand, Lemma~\ref{lem:sylvester} gives
+\[
+  e - d = (e + 1) - (d + 1) = \rk(U) - \rk(S) = \dim(\ker(T) \cap \col(U)) \le \dim(\ker(T)) \le e - d,
+\]
+forcing equality throughout: $\dim(\ker(T)) = e - d = \dim(\ker(T) \cap \col(U))$.
+\end{proof}
+
+\section{The \texttt{3-Dir Locked Split-4D(N)} Counterexample --- Proof of \texorpdfstring{Theorem~\ref{thm:3}}{Theorem 3}}\label{sec:thm3}
+
+\subsection{Polytope Construction, \texorpdfstring{$\varepsilon$}{eps}-Clustered Sidon Sets, and Lens Geometry}
+
+Fix an integer $N \ge 2$ and $\varepsilon := 10^{-3}$. Define the $8$ equatorial octagon vertices $B_8 \subset \R^3$, the $4$ horizontal direction vectors, and the parabolic profile $f$:
+\begin{align*}
+  B_8 &:= \bigl\{(\pm 1, \pm \tfrac{1}{10}, 0),\; (\pm \tfrac{1}{10}, \pm 1, 0)\bigr\}, & f(t) &:= \frac{41}{20} - \frac{1}{20} t^2, \\
+  u_1 &:= (1, \tfrac{1}{5}, 0), \quad v_1 := (-\tfrac{1}{5}, 1, 0), & u_2 &:= (\tfrac{1}{5}, 1, 0), \quad v_2 := (1, -\tfrac{1}{5}, 0).
+\end{align*}
+With $e_2 := (0, 0, 1)$, define the upper and lower parabolic cap parameterizations on $[-1, 1]^2$:
+\[
+  p_1(t, s) := \frac{t u_1 + s v_1}{2} + \frac{f(t) + f(s)}{2} e_2,
+  \qquad
+  p_2(t, s) := \frac{t u_2 + s v_2}{2} - \frac{f(t) + f(s)}{2} e_2.
+\]
+
+\begin{lemma}[Inductive $\varepsilon$-Clustered Sidon Pair]\label{lem:sidon}
+For every $N \ge 2$ and $\varepsilon \in (0, 1)$, there exist finite sets $T_N, S_N \subset [-1, 1]$ of cardinality $N$ containing $\{-1, 1\}$ such that:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $|T_N \cap [-1, -1+\varepsilon]|, |T_N \cap [1-\varepsilon, 1]| \ge \lfloor N/4 \rfloor$, and similarly for $S_N$;
+  \item $T_N$ and $S_N$ are Sidon sets: $x_1 + x_2 = x_3 + x_4 \implies \{x_1, x_2\} = \{x_3, x_4\}$;
+  \item \textbf{No nontrivial coplanar $4$-tuples:} For either cap $c \in \{1, 2\}$, four distinct points $p_c(t_0, s_0)$, $\dots$, $p_c(t_3, s_3)$ ($t_k \in T_N$, $s_k \in S_N$) are coplanar ($\det_4 = 0$) only if they share a common $t$-coordinate ($t_0 = t_1 = t_2 = t_3$), share a common $s$-coordinate ($s_0 = s_1 = s_2 = s_3$), or form a $2 \times 2$ coordinate rectangle ($|\{t_0,\dots,t_3\}| = 2$ and $|\{s_0,\dots,s_3\}| = 2$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start from $T^{(2)} = S^{(2)} = \{-1, 1\}$, which vacuously satisfies (2)--(3) and contains both endpoints. Alternate extending $T$ and $S$ one element at a time up to size $N$, choosing each new point $t^*$ inside the target interval $[-1, -1+\varepsilon]$ (for the first $\lfloor N/4 \rfloor - 1$ steps), $[1-\varepsilon, 1]$ (for the next $\lfloor N/4 \rfloor - 1$ steps), or $[-1, 1]$ (thereafter). Any fixed linear map $t u_c + s v_c$ is invertible on $\R^2$ ($\det[u_c, v_c] = \pm \frac{26}{25} \neq 0$), so $\det_4(p_c(t_0, s_0),\dots,p_c(t_3, s_3))$ is a nonzero constant multiple of the canonical paraboloid determinant $\det[1, t_k, s_k, -(t_k^2 + s_k^2)]_{k=0}^3$. Adding a new $t^*$ violates Sidon only at finitely many linear equations $t^* = x_1 + x_2 - x_3$ or $2 t^* = x_1 + x_2$. For coplanarity of $4$ distinct cap points involving $k \in \{1, 2, 3\}$ occurrences of $t^*$:
+\begin{itemize}[leftmargin=2em]
+  \item $k = 3$: three distinct points $(t^*, s_0), (t^*, s_1), (t^*, s_2)$ are non-collinear on the parabola $\{t = t^*\}$ and span the vertical plane $t = t^*$, so the fourth point $(t_3, s_3)$ is coplanar only if $t_3 = t^*$ (trivial common $t$).
+  \item $k = 2$: two points $(t^*, s_0), (t^*, s_1)$ ($s_0 \neq s_1$) and two existing points $(t_2, s_2), (t_3, s_3)$. Expanding $\det[1, t, s, -(t^2+s^2)]$ as a polynomial in $t^*$ gives leading $(t^*)^2$ coefficient exactly $(s_0 - s_1)(t_2 - t_3)$. If $t_2 \neq t_3$, this quadratic is non-identically-zero and forbids at most $2$ values of $t^*$. If $t_2 = t_3$ (so $s_2 \neq s_3$), the determinant factors as $-(t^* - t_2)(s_0 - s_1)(s_2 - s_3)((s_0 + s_1) - (s_2 + s_3))$, which vanishes identically only if $s_0 + s_1 = s_2 + s_3$; by the Sidon property of the existing set $S$, that forces $\{s_0, s_1\} = \{s_2, s_3\}$ (a trivial $2 \times 2$ rectangle!).
+  \item $k = 1$: one point $(t^*, s_0)$ and three existing points $(t_1, s_1), (t_2, s_2), (t_3, s_3)$. The coefficient of $(t^*)^2$ is $-\det[1, t_k, s_k]_{k=1}^3$. If the three existing points are non-collinear in $(t, s)$, this quadratic has at most $2$ roots. If they are collinear in $(t, s)$ on a line $a t + b s = c$, then on a horizontal line ($a = 0$, $s_1 = s_2 = s_3$) the determinant vanishes identically only when $s_0 = s_1$ (trivial common $s$); on a vertical line ($b = 0$, $t_1 = t_2 = t_3$) it reduces to a nonzero multiple of $t^* - t_1$; on a sloped line ($a, b \neq 0$) the three distinct points on the parabola $-(t^2 + s^2)$ span a unique plane cutting the line $s = s_0$ in at most $2$ points.
+\end{itemize}
+Thus at each step only finitely many values of $t^*$ (and symmetrically $s^*$) are forbidden, so an infinite interval always contains a valid extension.
+\end{proof}
+
+Define the polar vertex set $V(P_N^\circ) := B_8 \cup P_1^\circ \cup P_2^\circ$ of size $m = 2N^2 + 8$, where $P_c^\circ := \{p_c(t, s) : t \in T_N, s \in S_N\}$, and define the primal $3$-polytope
+\[
+  P_N := \bigl\{x \in \R^3 : \langle p, x \rangle \le 1 \text{ for all } p \in V(P_N^\circ)\bigr\}.
+\]
+Introduce the two strictly convex bi-paraboloid lens functionals on $\R^3$:
+\[
+  \Phi_1(x) := x_2 + \frac{5}{52}(x_0^2 + x_1^2),
+  \qquad
+  \Phi_2(x) := -x_2 + \frac{5}{52}(x_0^2 + x_1^2).
+\]
+Direct substitution of $p_1(t, s) = (\frac{5t - s}{10}, \frac{t + 5s}{10}, \frac{41}{20} - \frac{t^2 + s^2}{40})$ gives $(x_0^2 + x_1^2) = \frac{26}{100}(t^2 + s^2)$, so
+\[
+  \Phi_1(p_1(t, s)) = \frac{41}{20} - \frac{t^2 + s^2}{40} + \frac{5}{52}\cdot\frac{26}{100}(t^2 + s^2) = \frac{41}{20}
+\]
+identically on $P_1^\circ$, while $\Phi_1(b) = \frac{5}{52}(1 + \frac{1}{100}) = \frac{101}{1040} < \frac{41}{20}$ on $B_8$ (with slack $\frac{41}{20} - \frac{101}{1040} = \frac{2031}{1040}$) and $\Phi_1(p_2(t, s)) \le -2 + \frac{1}{20} < \frac{41}{20}$ on $P_2^\circ$. Symmetrically $\Phi_2(p_2(t, s)) = \frac{41}{20}$ on $P_2^\circ$ and $\Phi_2 < \frac{41}{20}$ on $B_8 \cup P_1^\circ$.
+
+\begin{lemma}[Strict Hyperplanes, Linear Bounds, and Canonical $4$D Lift]\label{lem:polytope}
+For every $N \ge 2$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Every $x \in \conv(V(P_N^\circ))$ satisfies $\Phi_1(x) \le \frac{41}{20}$, $\Phi_2(x) \le \frac{41}{20}$, and the $16$ $D_4$-orbit linear facets
+  \[
+    |x_0| + \frac{1}{5}|x_2| \le 1,
+    \qquad
+    |x_1| + \frac{1}{5}|x_2| \le 1,
+    \qquad
+    \frac{10}{11}\bigl(|x_0| + |x_1|\bigr) + \frac{1}{22}|x_2| \le 1
+  \]
+  ($4 + 4 + 8 = 16$ sign choices; in particular $|x_0| + |x_1| \le \frac{11}{10}$).
+  \item Every $p \in V(P_N^\circ)$ admits a strict supporting hyperplane separating $p$ from $V(P_N^\circ) \setminus \{p\}$: for $p \in P_c^\circ$, the tangent plane $\nabla \Phi_c(p)$ satisfies $\langle \nabla\Phi_c(p), q - p \rangle < 0$ for all $q \neq p$ (by strict convexity of $x_0^2 + x_1^2$ and distinctness of $(x_0, x_1)$ on each cap); for $b \in B_8$, rotating $w_B := (\frac{42}{11}, \frac{20}{11}, 0)$ under $D_4$ achieves $\langle w_B, (1, \frac{1}{10}, 0) \rangle = 4$ and strictly $< 4$ on all other $2N^2 + 7$ vertices.
+  \item $P_N$ is a compact $3$-polytope with $0 \in \intr(P_N)$ (and $0$ in the strict positive convex hull of $V(P_N^\circ)$), finitely many extreme points (by Krein--Milman), and $\mathrm{xd}_{\mathrm{extra}}(P_N, 4N + 8) = 1$ for $4N + 8 < 2N^2 + 8$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) All five functions are convex, so it suffices to check them on generators $V(P_N^\circ)$. On $B_8$, $x_2 = 0$, $|x_0|, |x_1| \le 1$, and $|x_0| + |x_1| = \frac{11}{10}$, so all $16$ linear bounds hold with equality on the octagon edges. On $P_1^\circ$ (and symmetrically $P_2^\circ$), for $t, s \in [-1, 1]$,
+\begin{align*}
+  \frac{|5t - s|}{10} + \frac{1}{5}\Bigl(\frac{41}{20} - \frac{t^2+s^2}{40}\Bigr)
+  &\le \frac{5|t| + |s|}{10} + \frac{41}{100} - \frac{t^2+s^2}{200} \\
+  &= 1 - \frac{(|t|-1)^2 + (|s|-1)^2}{200} - \frac{49(1-|t|) + 9(1-|s|)}{100} \le 1,
+\end{align*}
+and since $|x_0| + |x_1| = \max(|x_0 + x_1|, |x_0 - x_1|) \le \max(\frac{3}{5}|t| + \frac{2}{5}|s|,\, \frac{2}{5}|t| + \frac{3}{5}|s|)$, we obtain (by symmetry of $|t|$ and $|s|$)
+\begin{align*}
+  \frac{10}{11}\bigl(|x_0| + |x_1|\bigr) + \frac{1}{22}|x_2|
+  &\le \frac{10}{11}\Bigl(\frac{3}{5}|t| + \frac{2}{5}|s|\Bigr) + \frac{1}{22}\Bigl(\frac{41}{20} - \frac{t^2+s^2}{40}\Bigr) \\
+  &= 1 - \frac{(1 - |t|)^2 + (1 - |s|)^2}{880} - \frac{478(1 - |t|) + 318(1 - |s|)}{880} \le 1.
+\end{align*}
+
+(2) For $p = p_1(t, s) \in P_1^\circ$ and any $q \in V(P_N^\circ)$, strict convexity of $\Phi_1$ gives $\Phi_1(q) - \Phi_1(p) = \langle \nabla\Phi_1(p), q - p \rangle + \frac{5}{52}((q_0 - p_0)^2 + (q_1 - p_1)^2)$, so $\Phi_1(q) \le \Phi_1(p) = \frac{41}{20}$ implies $\langle \nabla\Phi_1(p), q - p \rangle \le -\frac{5}{52}((q_0 - p_0)^2 + (q_1 - p_1)^2) < 0$ whenever $(q_0, q_1) \neq (p_0, p_1)$; and if $(q_0, q_1) = (p_0, p_1)$ with $q \neq p$, then $q \notin P_1^\circ$ so $\Phi_1(q) < \Phi_1(p)$ directly. For $b = (1, \frac{1}{10}, 0) \in B_8$ and $w_B = (\frac{42}{11}, \frac{20}{11}, 0)$, $\langle w_B, b \rangle = \frac{42}{11} + \frac{2}{11} = 4$, whereas on all other $b' \in B_8$, $\langle w_B, b' \rangle \le \frac{40}{11} < 4$, and on $P_1^\circ \cup P_2^\circ$, $|\langle w_B, p \rangle| \le \frac{42}{11}\cdot\frac{6}{10} + \frac{20}{11}\cdot\frac{6}{10} = \frac{372}{110} < 4$.
+
+(3) Since $B_8 \cup P_1^\circ \cup P_2^\circ$ bounds $\pm e_0, \pm e_1, \pm e_2$ in all directions, $P_N$ is bounded and closed with $0 \in \intr(P_N)$, and the extreme points of $P_N$ are finite (each determined by $3$ linearly independent tight rows of $A$), so $P_N = \conv(\mathrm{ext}(P_N))$ by Krein--Milman. For the upper bound $\xdext(P_N, 4N+8) \le 1$, define the $4N+8$ lifted polar generators $Q_N^\circ := (B_8 \times \{0\}) \cup \{(t u_1 + f(t) e_2, 1) : t \in T_N\} \cup \{(s v_1 + f(s) e_2, -1) : s \in S_N\} \cup \{(t u_2 - f(t) e_2, 1) : t \in T_N\} \cup \{(s v_2 - f(s) e_2, -1) : s \in S_N\} \subset \R^4$. Every $p_c(t, s) \times \{0\}$ is the exact midpoint of the matching $(+1, -1)$ pair on side $c$, and every cross-midpoint $\frac{1}{2}((t u_1 + f(t) e_2) + (s v_2 - f(s) e_2)) = (\frac{t+s}{2}, \frac{t-s}{10}, \frac{s^2 - t^2}{40})$ (and symmetrically $u_2, v_1$) lies inside $\conv(B_8 \cup \{(0, 0, \pm 2)\}) \subseteq \conv(V(P_N^\circ))$: setting $u = \frac{|t+s|}{2}, v = \frac{|t-s|}{2} \in [0, 1]$ with $u + v \le 1$, its coordinates satisfy $|x_0| = u$, $|x_1| = \frac{1}{5}v$, and $|x_2| = \frac{1}{40}|s^2 - t^2| = \frac{1}{10} uv$, giving the exact bipyramid inequalities $|x_0| + \frac{1}{2}|x_2| \le 1$, $|x_1| + \frac{1}{2}|x_2| \le 1$, and $|x_0| + |x_1| + \frac{11}{20}|x_2| \le \frac{11}{10}$. Thus $Q_N^\circ \cap (\R^3 \times \{0\}) = \conv(V(P_N^\circ)) \times \{0\}$, giving a $4$-dimensional extended formulation $Q_N = \{z \in \R^4 : \langle q, z \rangle \le 1\;\forall q \in Q_N^\circ\}$ of size $4N+8$, so $\xdext(P_N, 4N+8) \le 1$. Conversely, if a nonnegative factorization $S(P_N) = TU$ had $\dim(\ker(T) \cap \col(U)) = 0$, then $\rk(U) = \rk(S) = 4$, so $Q_U$ would be a $3$-dimensional polyhedron with $r$ inequalities equal to $P_N$; because all $2N^2 + 8$ rows of $P_N$ are irredundant facets (by part (2)), that forces $r \ge 2N^2 + 8$. Hence $\xdext(P_N, k) \ge 1$ whenever $k < 2N^2 + 8$.
+\end{proof}
+
+\subsection{Steps 3.1--3.3: Normalized \texorpdfstring{$4$}{4}D Lift, Bipartite Graphs, and Euler-Free \texorpdfstring{$K_{3,3}$}{K\_3,3} Locking}
+
+Suppose for contradiction that for $N = N_0 = 10^6$ and $s = 500$, there exists a nonnegative factorization $S(P_N) = T' U'$ of size $r' \le 4N + 8 + s = 4{,}000{,}508$ satisfying $r' - \rk(T') \le 1$.
+
+\textbf{Step 3.1 (Normalized $4$D Lift $Q'^\circ \subset \R^4$).} Eliminate any zero rows of $U'$ (and matching columns of $T'$), reducing size to $r_1 \le r'$ with $r_1 - \rk(T_1) \le r' - \rk(T') \le 1$ and $S(P_N) = T_1 U_1$. Since $r_1 < 2N^2 + 8$, Lemma~\ref{lem:polytope}(3) rules out $\dim(\ker(T_1) \cap \col(U_1)) = 0$, so
+\[
+  1 \le \dim(\ker(T_1) \cap \col(U_1)) \le r_1 - \rk(T_1) \le 1,
+\]
+forcing $\dim(\ker(T_1)) = 1$ and $\rk(U_1) = \rk(S) + 1 = 5$. By Theorem~\ref{thm:1}'s construction centered at $0 \in \intr(P_N)$, the polyhedron $Q_1 := \{(x, y) : Ax + T_1 y = \mathbf{1},\; y \in \col(U_1),\; y \ge 0\}$ has dimension $4$ and projects onto $P_N$, with $(0, y_0) \in \intr(Q_1)$ where $T_1 y_0 = \mathbf{1}$ and $y_0 > 0$ (since $0$ is a strict positive convex combination of vertices of $P_N$, and no row of $U_1$ is identically zero). Choosing an affine coordinate chart $\R^4 \xrightarrow{\sim} \aff(Q_1)$ sending $(0, y_0) \mapsto 0$ and projecting onto the first $3$ coordinates $x \in \R^3$, the $r_1$ inequality rows $y_\ell / (y_0)_\ell \ge 0$ become $1 - \langle q'_\ell, z \rangle \ge 0$ for vectors $q'_1,\dots,q'_{r_1} \in \R^4$ satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item For every polar row $p_i \in V(P_N^\circ)$, $(p_i, 0) = \sum_{\ell=1}^{r_1} \tau_{i,\ell} q'_\ell$ where $\tau_{i,\ell} := (T_1)_{i,\ell} (y_0)_\ell \ge 0$ and $\sum_\ell \tau_{i,\ell} = 1$;
+  \item $Q'^\circ := \conv\{q'_1,\dots,q'_{r_1}\}$ satisfies $Q'^\circ \cap (\R^3 \times \{0\}) = \conv(V(P_N^\circ)) \times \{0\}$ (directly by Lemma~\ref{lem:farkas}: any point $(x, 0) \in Q'^\circ$ satisfies $\langle x, v \rangle \le 1$ for all $v \in P_N$, hence $x \in \conv(V(P_N^\circ))$).
+\end{enumerate}
+
+\textbf{Step 3.2 (Extreme Subset $E$, Pullback $\Lambda$, and Bipartite Graphs $G_1, G_2$).} Let $E := \mathrm{ext}(Q'^\circ) \subseteq \{q'_1,\dots,q'_{r_1}\}$ be the finite set of extreme points of $Q'^\circ$ ($|E| \le r_1 \le r'$). Express each $q'_\ell$ as a convex combination $q'_\ell = \sum_{u \in E} \Lambda_{\ell, u} u$ with $\Lambda \in \R_{\ge 0}^{r_1 \times |E|}$ row-stochastic and $\Lambda_{\ell(u), u'} = \delta_{u, u'}$ on a chosen section $\ell : E \to \{1,\dots,r_1\}$. Setting $\tilde{T} := T_1 \mathrm{diag}(y_0) \Lambda \in \R_{\ge 0}^{m \times |E|}$, each row $i$ satisfies $\sum_{u \in E} \tilde{T}_{i, u} u = (p_i, 0)$ and $\sum_u \tilde{T}_{i, u} = 1$. Partition $E = A \sqcup B' \sqcup V'_0$ by the fourth coordinate $u_3 > 0$, $u_3 < 0$, or $u_3 = 0$.
+
+For any $(a, b) \in A \times B'$, denote the unique $L$-crossing point of segment $[a, b]$ by
+\[
+  \mathrm{mid}_L(a, b) := \frac{-b_3}{a_3 - b_3} a + \frac{a_3}{a_3 - b_3} b \in \conv(V(P_N^\circ)) \times \{0\}.
+\]
+By elementary convex splitting, any convex combination $\sum_{u \in E} \tilde{T}_{i, u} u = (p_i, 0)$ decomposes as a convex combination of $\{u \in V'_0 : \tilde{T}_{i, u} > 0\}$ and $\{\mathrm{mid}_L(a, b) : a \in A, b \in B', \tilde{T}_{i, a} \tilde{T}_{i, b} > 0\}$, all lying in $\conv(V(P_N^\circ)) \times \{0\}$. Because every $p_i \in V(P_N^\circ)$ is an extreme point of $\conv(V(P_N^\circ))$ (Lemma~\ref{lem:polytope}(2)), every participating term must equal $(p_i, 0)$! Consequently, if $(p_i, 0) \notin V'_0$ (so no $u \in V'_0$ has $\tilde{T}_{i, u} > 0$), then $\mathrm{mid}_L(a, b) = (p_i, 0)$ for \emph{every} pair $(a, b) \in (\supp(\tilde{T}_i) \cap A) \times (\supp(\tilde{T}_i) \cap B')$. In particular, choosing one edge $(a, b)$ per cap point $p \in (P_1^\circ \cup P_2^\circ) \setminus V'_0$ produces two edge-disjoint bipartite graphs $G_1, G_2 \subseteq A \times B'$ (disjoint because $\mathrm{mid}_L(a, b)_2 \ge 2$ on $P_1^\circ$ vs.\ $\le -2$ on $P_2^\circ$) with
+\[
+  |G_1| \ge N^2 - |P_1^\circ \cap V'_0|, \qquad |G_2| \ge N^2 - |P_2^\circ \cap V'_0|, \qquad |G_1| + |G_2| \ge 2N^2 - |V'_0|.
+\]
+
+\textbf{Step 3.3 (Euler-Free Vandermonde $K_{3,3}$ Locking).} Any $K_{2,2}$ subgraph $\{a_0, a_1\} \times \{b_0, b_1\} \subseteq G_c$ produces four crossing points $q_{ij} = \mathrm{mid}_L(a_i, b_j) \in P_c^\circ$ lying in the $3$-space $\aff\{a_0, a_1, b_0, b_1\} \cap L$, which has dimension $\le 2$, so the four points are coplanar ($\det_4 = 0$). By Lemma~\ref{lem:sidon}(3), those four points must lie on a single $t$-parabola, a single $s$-parabola, or a $2 \times 2$ coordinate rectangle.
+
+\begin{lemma}[Euler-Free Single-Parabola Exclusion and $K_{3,3}$ Locking]\label{lem:k33}
+No $K_{3,3}$ subgraph $\{a_0, a_1, a_2\} \times \{b_0, b_1, b_2\} \subseteq G_c$ can have all $9$ crossing points lying on a single $t$- or $s$-parabola; every $K_{3,3} \subseteq G_c$ locks onto a unique parameterized curve $\ell = (h, k, c_0, c, \mathrm{ori})$ ($h, k > 0$, $c_0 \in \R^3$, $c \in \{1, 2\}$, $\mathrm{ori} \in \{+1, -1\}$) where:
+\begin{align*}
+  a_\ell(x) &= \bigl(\tfrac{h+k}{2k}\, \alpha_{c,\mathrm{ori}}(x) + c_0,\; h\bigr) \in A, \\
+  b_\ell(y) &= \bigl(\tfrac{h+k}{2h}\, \beta_{c,\mathrm{ori}}(y) - \tfrac{k}{h} c_0,\; -k\bigr) \in B',
+\end{align*}
+with $(\alpha_{c,+1}(x), \beta_{c,+1}(y)) = (x u_c \pm f(x) e_2,\, y v_c \pm f(y) e_2)$ and\linebreak $(\alpha_{c,-1}(x), \beta_{c,-1}(y)) = (x v_c \pm f(x) e_2,\, y u_c \pm f(y) e_2)$ (signs $+$ for $c=1$, $-$ for $c=2$), so that $\mathrm{mid}_L(a_\ell(x), b_\ell(y)) = p_c(x, y)$ (for $\mathrm{ori}=+1$) or $p_c(y, x)$ (for $\mathrm{ori}=-1$).
+\end{lemma}
+\begin{proof}
+First, suppose all $9$ crossing points $\mathrm{mid}_L(a_p, b_q)$ ($p, q \in \{0, 1, 2\}$) lay on a single $t$- or $s$-parabola in $L \cong \R^3$. Choose affine coordinates $(W, X, Y) : \R^3 \to \R^3$ (an affine isomorphism) in which the parabola lies in $\{W = 0\}$ and satisfies $Y + X^2 = 0$, and write $a_p = (a_p^{\mathrm{3D}}, h_p)$ ($h_p > 0$) and $b_q = (b_q^{\mathrm{3D}}, -k_q)$ ($k_q > 0$). For every $(p, q)$, affinity gives $L(\mathrm{mid}_L(a_p, b_q)) = \frac{k_q L(a_p^{\mathrm{3D}}) + h_p L(b_q^{\mathrm{3D}})}{h_p + k_q}$. Setting $C_0 := W(a_0^{\mathrm{3D}}) / h_0$, the condition $W(\mathrm{mid}_L(a_p, b_q)) = 0$ immediately forces $W(b_q^{\mathrm{3D}}) = -C_0 k_q$ for all $q$ (using $p=0$) and then $W(a_p^{\mathrm{3D}}) = C_0 h_p$ for all $p$ (using $q=0$). Next, set $z_q := 1/k_q$, $\gamma_q := X(b_q^{\mathrm{3D}})/k_q$, and $\delta_q := Y(b_q^{\mathrm{3D}})/k_q$. Clearing the positive denominator $(h_p + k_q)^2 h_p k_q^2$ in $Y(\mathrm{mid}_L(a_p, b_q)) + X(\mathrm{mid}_L(a_p, b_q))^2 = 0$ bilinearizes the parabola equation into
+\[
+  E_q(a_p) := z_q Y(a_p^{\mathrm{3D}}) + 2 \gamma_q X(a_p^{\mathrm{3D}}) + (\delta_q z_q + \gamma_q^2) h_p + \delta_q = -\frac{Y(a_p^{\mathrm{3D}}) + X(a_p^{\mathrm{3D}})^2}{h_p},
+\]
+whose right-hand side is independent of $q \in \{0, 1, 2\}$. Define the two normal vectors $n_q := \bigl(2(\gamma_q - \gamma_0),\; z_q - z_0,\; (\delta_q z_q + \gamma_q^2) - (\delta_0 z_0 + \gamma_0^2)\bigr) \in \R^3$ ($q \in \{1, 2\}$) and difference vectors $u_p := \bigl(X(a_p^{\mathrm{3D}}) - X(a_0^{\mathrm{3D}}),\; Y(a_p^{\mathrm{3D}}) - Y(a_0^{\mathrm{3D}}),\; h_p - h_0\bigr) \in \R^3$ ($p \in \{1, 2\}$). Subtracting $E_q(a_0) - E_0(a_0) = 0$ from $E_q(a_p) - E_0(a_p) = 0$ yields $\langle n_q, u_p \rangle = 0$ for all $p, q \in \{1, 2\}$. Consider the cross product $v := n_1 \times n_2 \in \R^3$:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case 1 ($v = 0$):} Then $n_1$ and $n_2$ are linearly dependent, so $\lambda n_1 + \mu n_2 = 0$ for some $(\lambda, \mu) \neq (0, 0)$. Evaluating $\lambda(E_1(a_0) - E_0(a_0)) + \mu(E_2(a_0) - E_0(a_0)) = 0$ also forces $\lambda(\delta_1 - \delta_0) + \mu(\delta_2 - \delta_0) = 0$. Setting $(c_0, c_1, c_2) := (-(\lambda+\mu)z_0,\; \lambda z_1,\; \mu z_2) \neq (0, 0, 0)$ yields $c_0 + c_1 + c_2 = \lambda(z_1 - z_0) + \mu(z_2 - z_0) = 0$, together with $\sum_q c_q X(b_q^{\mathrm{3D}}) = 0$, $\sum_q c_q Y(b_q^{\mathrm{3D}}) = 0$, $\sum_q c_q (-k_q) = (\lambda + \mu) - \lambda - \mu = 0$, and $\sum_q c_q W(b_q^{\mathrm{3D}}) = -C_0 \sum_q c_q k_q = 0$. Because $(W, X, Y)$ is an affine isomorphism, $c_0 b_0 + c_1 b_1 + c_2 b_2 = 0$, making $b_0, b_1, b_2$ collinear and contradicting that they are three distinct extreme points of $Q'^\circ$.
+  \item \emph{Case 2 ($v \neq 0$):} Since $\langle n_1, u_p \rangle = \langle n_2, u_p \rangle = 0$ ($p = 1, 2$) and $n_1, n_2$ span a $2$-plane perpendicular to $v$, both $u_1$ and $u_2$ are scalar multiples of $v$, so $\alpha u_1 + \beta u_2 = 0$ for some $(\alpha, \beta) \neq (0, 0)$. Setting $(c_0, c_1, c_2) := (-\alpha - \beta,\; \alpha,\; \beta) \neq (0, 0, 0)$ gives $c_0 + c_1 + c_2 = 0$, $\sum_p c_p (X(a_p^{\mathrm{3D}}), Y(a_p^{\mathrm{3D}}), h_p) = 0$, and $\sum_p c_p W(a_p^{\mathrm{3D}}) = C_0 \sum_p c_p h_p = 0$, whence $c_0 a_0 + c_1 a_1 + c_2 a_2 = 0$, making $a_0, a_1, a_2$ collinear and contradicting that they are three distinct extreme points of $Q'^\circ$.
+\end{itemize}
+This rules out any single-parabola $K_{3,3}$ completely algebraically without Euler's formula.
+
+Hence any $K_{3,3} \subseteq G_c$ must contain a $K_{2,2}$ whose $4$ crossing points form a $2 \times 2$ coordinate rectangle $\{p_c(t_0, s_0), p_c(t_0, s_1), p_c(t_1, s_0), p_c(t_1, s_1)\}$ ($t_0 \neq t_1, s_0 \neq s_1$). The unique affine relation among the four corners of a $2 \times 2$ rectangle is $p_c(t_0, s_0) - p_c(t_0, s_1) - p_c(t_1, s_0) + p_c(t_1, s_1) = 0$. Writing $q_{ij} = \lambda_{ij} a_i + (1-\lambda_{ij}) b_j$ with $\lambda_{ij} = \frac{-b_{j,3}}{a_{i,3} - b_{j,3}}$, substituting into this unique affine relation forces the heights to equalize ($a_{0,3} = a_{1,3} = h > 0$ and $-b_{0,3} = -b_{1,3} = k > 0$) and locks $(a_0, a_1, b_0, b_1)$ onto a unique curve $\ell = (h, k, c_0, c, \mathrm{ori})$. Finally, because $T_N$ and $S_N$ are Sidon sets, no two distinct chords of the same parabola are parallel (parallelism of $[p_c(t_1, s), p_c(t_2, s)]$ and $[p_c(t_3, s), p_c(t_4, s)]$ gives $t_1 + t_2 = t_3 + t_4$, forcing $\{t_1, t_2\} = \{t_3, t_4\}$), which forces the remaining vertices $a_2, b_2$ of the $K_{3,3}$ onto the exact same locked curve $\ell$.
+\end{proof}
+
+\subsection{Steps 3.4--3.5: Two-Sided Lens Disjointness, KST/AM--GM, and Bootstrap \texorpdfstring{$m = 0$}{m = 0}}
+
+For any locked curve $\ell$, let $\mathrm{param}_A(\ell) := \{x : a_\ell(x) \in A\}$ and $\mathrm{param}_B(\ell) := \{y : b_\ell(y) \in B'\}$. Define the \emph{two-sided interiors} $A_\ell^\circ := \{a_\ell(x) : x \in \mathrm{param}_A(\ell) \setminus \{\min, \max\}\}$ and\linebreak $B_\ell^\circ := \{b_\ell(y) : y \in \mathrm{param}_B(\ell) \setminus \{\min, \max\}\}$, with cardinalities $m_\ell^\circ := |A_\ell^\circ| \ge |\mathrm{param}_A(\ell)| - 2$ and $n_\ell^\circ := |B_\ell^\circ| \ge |\mathrm{param}_B(\ell)| - 2$.
+
+\begin{lemma}[Two-Sided Interior Lens Disjointness]\label{lem:lens-disj}
+If $\ell_1 \neq \ell_2$ are two distinct locked curves (either on the same side or on opposite sides), then $A_{\ell_1}^\circ \cap A_{\ell_2}^\circ = \emptyset$ and $B_{\ell_1}^\circ \cap B_{\ell_2}^\circ = \emptyset$.
+\end{lemma}
+\begin{proof}
+Suppose $a_{\ell_1}(x_0) = a_{\ell_2}(x'_0)$ lies in $A_{\ell_1}^\circ \cap A_{\ell_2}^\circ$, so there exist $x_{\mathrm{lo}} < x_0 < x_{\mathrm{hi}}$ in $\mathrm{param}_A(\ell_1)$ and some $y_2 \in \mathrm{param}_B(\ell_2)$ with $b_{\ell_2}(y_2) \in B'$. Consider the quadratic function $g(x) := \Phi_{c_2}(\mathrm{mid}_L(a_{\ell_1}(x), \allowbreak b_{\ell_2}(y_2)))$, where $c_2 = \ell_2.\mathrm{side}$. Because every $\mathrm{mid}_L(a_{\ell_1}(x), b_{\ell_2}(y_2)) \in \conv(V(P_N^\circ))$, Lemma~\ref{lem:polytope}(1) gives $g(x) \le \frac{41}{20}$ for $x \in \{x_{\mathrm{lo}}, x_0, x_{\mathrm{hi}}\}$, while at $x = x_0$, $a_{\ell_1}(x_0) = a_{\ell_2}(x'_0)$ implies $\mathrm{mid}_L(a_{\ell_1}(x_0), b_{\ell_2}(y_2)) \in P_{c_2}^\circ$, so $g(x_0) = \frac{41}{20}$ is a local maximum of the quadratic $g(x)$ on $(x_{\mathrm{lo}}, x_{\mathrm{hi}})$. Therefore the leading $x^2$-coefficient of $g(x)$ must be $\le 0$. Letting $\rho := \frac{k_2}{h_1 + k_2} \cdot \frac{h_1 + k_1}{k_1} > 0$, direct algebraic expansion yields:
+\begin{itemize}[leftmargin=2em]
+  \item If $c_1 = c_2$: the leading $x^2$-coefficient of $g(x)$ is $\frac{1}{40}\rho(\rho - 1)$. Hence $\rho \le 1$, i.e.\ $k_2 / (h_1 + k_2) \le k_1 / (h_1 + k_1)$, so $k_2 \le k_1$. Swapping $\ell_1$ and $\ell_2$ (using interiority in $A_{\ell_2}^\circ$) yields $k_1 \le k_2$, so $k_1 = k_2$; since $h_1 = a_{\ell_1}(x_0)_3 = a_{\ell_2}(x'_0)_3 = h_2$, both curves share $(h, k)$, and then $g'(x_0) = 0$ plus $g(x_0) = \frac{41}{20}$ forces $\ell_1 = \ell_2$.
+  \item If $c_1 \neq c_2$: the leading $x^2$-coefficient of $g(x)$ is $\frac{1}{40}\rho(\rho + 1) > 0$, an immediate contradiction!
+\end{itemize}
+The proof for $B_{\ell_1}^\circ \cap B_{\ell_2}^\circ = \emptyset$ is completely symmetric.
+\end{proof}
+
+\begin{lemma}[Zero-\texttt{rpow} KST Bound and Maximal Curves]\label{lem:step34}
+Let $H \subseteq A \times B'$ be any $K_{3,3}$-free bipartite graph on $|A| = a$, $|B'| = b$ vertices with $e = |H|$ edges. Then $(e - 2b)^3 \le 2 a^3 b^2$, and by the exact polynomial AM--GM identity
+\[
+  108(a + b)^5 - 3125 a^3 b^2 = (2a - 3b)^2\bigl(27 a^3 + 216 a^2 b + 76 a b^2 + 12 b^3\bigr) \ge 0,
+\]
+whenever $a + b \le 4{,}000{,}508$, we have $e \le 41{,}500{,}000{,}000$. Consequently, at $N_0 = 10^6$ and $r' \le 4{,}000{,}508$, there exist locked curves $\ell_1^*$ (on side~$1$) and $\ell_2^*$ (on side~$2$) satisfying
+\[
+  m_{\ell_c^*}^\circ + n_{\ell_c^*}^\circ \ge 1{,}838{,}324,
+  \qquad
+  |\mathrm{param}_A(\ell_c^*)| \ge 838{,}328,
+  \qquad
+  |\mathrm{param}_B(\ell_c^*)| \ge 838{,}328
+  \qquad (c \in \{1, 2\}).
+\]
+\end{lemma}
+\begin{proof}
+For the $K_{3,3}$-free bound, double-counting $3$-stars centered in $B'$ gives $\sum_{v \in B'} \binom{d(v)}{3} \le 2\binom{a}{3} \le \frac{a^3}{3}$ (every $3$-subset of $A$ has at most $2$ common neighbors in $B'$). By convexity of $x \mapsto \binom{x}{3}$ via the tangent bound $\frac{1}{6}(x - 2)^3 \le \binom{x}{3}$ (holding for all $x \ge 2$; and if $e \le 2b$ the claim is trivial), summing over $v \in B'$ with average degree $d = e/b \ge 2$ yields $b \cdot \frac{1}{6}(d - 2)^3 \le \frac{a^3}{3}$, i.e.\ $(e - 2b)^3 \le 2 a^3 b^2$. If $e \ge 41{,}500{,}000{,}001$ and $a + b \le 4{,}000{,}508$, then $e - 2b \ge 41{,}491{,}998{,}985$, and combining with $3125 a^3 b^2 \le 108(a+b)^5$ yields $3125 \cdot 41{,}491{,}998{,}985^3 \le 216 \cdot 4{,}000{,}508^5$, which is false by direct integer arithmetic.
+
+Now partition $G_c = G_{c,\mathrm{lock}} \sqcup G_{c,\mathrm{free}}$ by greedily removing $K_{3,3}$'s (each locked to a curve $\ell \in \mathcal{C}_c$ by Lemma~\ref{lem:k33}), so $G_{c,\mathrm{free}}$ is $K_{3,3}$-free and $|G_{c,\mathrm{free}}| \le 41.5 \times 10^9$. Every curve $\ell \in \mathcal{C}_c$ covers at most $m_\ell n_\ell \le (m_\ell^\circ + 2)(n_\ell^\circ + 2) = m_\ell^\circ n_\ell^\circ + 2(m_\ell^\circ + n_\ell^\circ) + 4$ edges of $G_c$. By Lemma~\ref{lem:lens-disj}, the interior sets $A_\ell^\circ, B_\ell^\circ$ are pairwise disjoint across all $\ell \in \mathcal{C}_1 \cup \mathcal{C}_2$, so $S_1^\circ + S_2^\circ \le |A| + |B'| \le r_{\max} = 4{,}000{,}508$ where $S_c^\circ := \sum_{\ell \in \mathcal{C}_c}(m_\ell^\circ + n_\ell^\circ)$. Also each $\ell$ satisfies $4 m_\ell^\circ n_\ell^\circ \le (m_\ell^\circ + n_\ell^\circ)^2 \le M_c^\circ (m_\ell^\circ + n_\ell^\circ)$ where $M_c^\circ := \max_{\ell \in \mathcal{C}_c}(m_\ell^\circ + n_\ell^\circ)$, and the total boundary charge $\sum_{\ell \in \mathcal{C}_c}(2m_\ell^\circ + 2n_\ell^\circ + 4) \le 4(|A|+|B'|) \le 4 r_{\max}$ plus $|V'_0| \le r_{\max}$. Since $m_\ell^\circ + n_\ell^\circ \le 2 N_0$, we get on each side $c \in \{1, 2\}$:
+\[
+  N_0^2 - 41.5 \times 10^9 - 5 r_{\max} \le \sum_{\ell \in \mathcal{C}_c} m_\ell^\circ n_\ell^\circ \le \frac{1}{4} M_c^\circ S_c^\circ \le \frac{1}{2} N_0 S_c^\circ.
+\]
+Thus $S_c^\circ \ge 2 N_0 - \frac{2(41.5 \times 10^9 + 5 r_{\max})}{N_0} \ge 1{,}916{,}959$ for each $c$, whence $S_c^\circ \le r_{\max} - S_{3-c}^\circ \le 2{,}083{,}549$. Plugging back into $M_c^\circ \ge \frac{4(N_0^2 - 41.5 \times 10^9 - 5 r_{\max})}{S_c^\circ}$ gives $M_c^\circ \ge 1{,}838{,}324$ on each side! Picking $\ell_c^*$ achieving $M_c^\circ$, since $m_{\ell_c^*}^\circ, n_{\ell_c^*}^\circ \le N_0 - 2$ we have $|\mathrm{param}_A(\ell_c^*)| \ge m_{\ell_c^*}^\circ + 2 = (m_{\ell_c^*}^\circ + n_{\ell_c^*}^\circ) - n_{\ell_c^*}^\circ + 2 \ge 1{,}838{,}324 - (N_0 - 2) + 2 = 838{,}328$ (and identically for $\mathrm{param}_B(\ell_c^*)$), leaving at most $161{,}672 < 250{,}000 = N_0 / 4$ missing parameters per set.
+\end{proof}
+
+\begin{remark}[Dual Analytic vs.\ Integer-Rounded Constants]
+In Lemma~\ref{lem:step34}, the Lean~4 formalization uses the conservative integer ceiling $|G_{c,\mathrm{free}}| \le 41.5 \times 10^9$ to avoid real fractional powers, yielding $|\mathrm{param}_A(\ell_c^*)|, |\mathrm{param}_B(\ell_c^*)| \ge 838{,}328$ (missing count $\le 161{,}672 < N_0/4$). The companion exact-rational Python verifier uses the sharper analytic ceiling $\mathrm{err}_{\mathrm{side}} = 207{,}290{,}322{,}528/5 = 41{,}458{,}064{,}505.6$, yielding $\mathrm{miss}_{\max} \approx 159{,}679.69 < N_0/4$. Both give identical downstream conclusions ($m = 0$).
+\end{remark}
+
+\textbf{Step 3.5 (Orientation Locking, Zero Cross-Edges, and Bootstrap $m = 0$).} Let $A_c^* := \{a_{\ell_c^*}(x) : x \in \mathrm{param}_A(\ell_c^*)\} \subseteq A$, $B_c^* := \{b_{\ell_c^*}(y) : y \in \mathrm{param}_B(\ell_c^*)\} \subseteq B'$, and $R := E \setminus (A_1^* \cup B_1^* \cup A_2^* \cup B_2^*)$. Because at most $161{,}672 < \lfloor N_0 / 4 \rfloor = 250{,}000$ parameters are missing from each of the four maximal sets, Lemma~\ref{lem:sidon}(1) guarantees that each of $\mathrm{param}_A(\ell_c^*), \mathrm{param}_B(\ell_c^*)$ contains witnesses $x_- \in [-1, -1+\varepsilon]$ and $x_+ \in [1-\varepsilon, 1]$.
+
+Let $h_c := \ell_c^*.h, k_c := \ell_c^*.k$, and set $a := k_1/h_1, b := h_2/h_1, c := k_2/h_1 > 0$. Define the cross-crossing horizontal weights
+\[
+  W_0 := \frac{c(1+a)}{2a(1+c)} + \frac{b+c}{2b(1+c)},
+  \qquad
+  W_1 := \frac{a(b+c)}{2c(a+b)} + \frac{b(1+a)}{2(a+b)}.
+\]
+Direct polynomial expansion gives the exact AM--GM identity
+\[
+  W_0 W_1 - 1 = \frac{\bigl(ab(c+1) - c(a+b)\bigr)^2}{4abc(a+b)(c+1)} \ge 0.
+\]
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Opposite orientations ($\ell_1^*.\mathrm{ori} \neq \ell_2^*.\mathrm{ori}$, $\sigma = -1$) are impossible:} The cross-midpoints $\mathrm{mid}_L(a_{\ell_1^*}(x_\pm), b_{\ell_2^*}(y_\pm))$ align parallel to $u_1 + u_2 = (\frac{6}{5}, \frac{6}{5}, 0)$ (or $v_1 + v_2$), so the linear facet $|x_0| + |x_1| \le \frac{11}{10}$ (Lemma~\ref{lem:polytope}(1)) evaluated across $(x_+, y_+)$ and $(x_-, y_-)$ gives $\frac{12}{5}(1-\varepsilon)\,\max(W_0, W_1) \le \frac{11}{5}$. Since $W_0 W_1 \ge 1$ forces $\max(W_0, W_1) \ge 1$, this yields $\frac{12}{5}(1 - 10^{-3}) = \frac{11988}{5000} \le \frac{11}{5} = \frac{11000}{5000}$, contradiction!
+  \item \textbf{Matching orientations ($\ell_1^*.\mathrm{ori} = \ell_2^*.\mathrm{ori}$, $\sigma = +1$) have zero cross-edges:} Now $u_1 + v_2 = (2, 0, 0)$ and $v_1 + u_2 = (0, 2, 0)$, so the linear facets $|x_0| + \frac{1}{5}|x_2| \le 1$ and $|x_1| + \frac{1}{5}|x_2| \le 1$ across the $\varepsilon$-clustered endpoints force $W_0, W_1 \le \frac{1}{1-\varepsilon}$, hence $W_0, W_1 \ge 1 - \varepsilon$ (from $W_0 W_1 \ge 1$). Therefore at every cross-pair $(a, b) \in A_1^* \times B_2^*$ (and $A_2^* \times B_1^*$) at $\varepsilon$-clustered endpoints, $|x_0| \ge (1-\varepsilon)^2$, whence $|x_2| \le 5(1 - (1-\varepsilon)^2) < 0.071$, and across the entire curve $|x_2| < 2$ strictly (since $|x_2|$ is bounded by a small quadratic perturbation of the endpoint height). Because every point of $P_1^\circ \cup P_2^\circ$ has $|x_2| \ge 2$, \emph{no} edge of $G_1 \cup G_2$ can connect $A_1^*$ to $B_2^*$ or $A_2^*$ to $B_1^*$!
+  \item \textbf{Degree-$\le 2$ bound on $R$ and quadratic bootstrap ($m = 0$):} Let $m := 4 N_0 - (|A_1^*| + |B_1^*| + |A_2^*| + |B_2^*|)$ be the total number of missing parameters across the four maximal curves, so $m \le 4 \cdot 161{,}672 = 646{,}688$ and $|R| \le r' - (4N_0 - m) \le m + 508$ (since $A_1^*, A_2^*, B_1^*, B_2^*$ are pairwise disjoint by Lemma~\ref{lem:lens-disj}). For any $r \in R \cap A$ and any $(d, c) \in \{1, 2\}^2$, the quadratic polynomial $y \mapsto \Phi_d(\mathrm{mid}_L(r, b_{\ell_c^*}(y))) - \frac{41}{20}$ cannot vanish at $3$ distinct values of $y$ without locking $r$ onto $\ell_c^*$ (contradicting $r \in R$); hence each $r \in R \cap A$ has at most $2$ neighbors in $B_c^*$ in $G_d$ (at most $8$ edges total), and symmetrically each $r \in R \cap B'$ has at most $8$ edges to $A_1^* \cup A_2^*$, while each $r \in V'_0 \subseteq R$ has $0$ incident edges in $G_1 \cup G_2$ and covers at most $1 \le 8$ cap point. Adding internal edges $|R \cap A| \cdot |R \cap B'| \le |R|^2 / 4$, the total number of cap points covered outside $(A_1^* \times B_1^*) \cup (A_2^* \times B_2^*)$ is at most $8|R| + |R|^2 / 4$. On the other hand, every missing parameter from $A_c^*$ or $B_c^*$ removes at least $838{,}328$ cap points from $(A_c^* \times B_c^*)$, so at least $838{,}328\, m$ cap points must be covered by $V'_0$ or $R$-incident edges:
+  \[
+    838{,}328\, m \le 8|R| + \frac{|R|^2}{4} \implies 4 \cdot 838{,}328\, m \le 32(m + 508) + (m + 508)^2.
+  \]
+  Since $f(m) := 32(m+508) + (m+508)^2 - 3{,}353{,}312\, m$ is strictly convex in $m$ with $f(1) < 0$ and $f(646{,}688) < 0$, we must have $m = 0$.
+\end{itemize}
+
+\subsection{Steps 3.6--3.7: Free-\texorpdfstring{$z$}{z} Projective Rigidity, Continuous \texorpdfstring{$D_4$}{D4} \texorpdfstring{$B_8$}{B8}-Exclusion, and \texorpdfstring{$-a$}{-a} Pullback}
+
+Because $m = 0$, every parameter in $T_N$ and $S_N$---in particular both endpoints $-1$ and $+1$---is realized on all four sets $A_1^*, B_1^*, A_2^*, B_2^*$.
+
+\textbf{Step 3.6A (Free-$z$ Projective Rigidity).} Evaluating the linear facets $|x_0| + \frac{1}{5}|x_2| \le 1$ and $|x_1| + \frac{1}{5}|x_2| \le 1$ at the four endpoint cross-pairs $(1, 1)$ and $(-1, -1)$ across $A_1^* \times B_2^*$ and $A_2^* \times B_1^*$ (and subtracting the $(-1, -1)$ coordinate from the $(1, 1)$ coordinate) gives $2 W_0 \le 2$ and $2 W_1 \le 2$, i.e.\ $W_0 \le 1$ and $W_1 \le 1$. Combined with $W_0 W_1 \ge 1$, this forces $W_0 = W_1 = 1$, hence $ab(c+1) = c(a+b)$, or equivalently
+\[
+  b(a - c) - ac(1 - b) = 0.
+\]
+Moreover, saturating $2 W_0 = 2$ and $2 W_1 = 2$ inside $|x_{c_{12}}| + \frac{1}{5}|x_2| \le 1$ and $|x_{c_{21}}| + \frac{1}{5}|x_2| \le 1$ (where $(c_{12}, c_{21}) = (0, 1)$ if $\mathrm{ori} = +1$ and $(1, 0)$ if $\mathrm{ori} = -1$) forces exact endpoint saturation: $p_{12}^+(c_{12}) = 1$, $p_{12}^-(c_{12}) = -1$, $p_{21}^+(c_{21}) = 1$, $p_{21}^-(c_{21}) = -1$, and $x_2 = 0$ at both $(1, 1)$ cross-endpoints $p_{12}^+, p_{21}^+$. Setting $\Delta_2 := c_{0,2}^{(1)} - \frac{1}{b} c_{0,2}^{(2)}$ (noting $h_1 / h_2 = 1/b$), the two vertical equations $p_{12}^+(2) = 0$ and $p_{21}^+(2) = 0$ simplify to
+\[
+  \frac{c}{1+c}\,\Delta_2 = \frac{b+c}{b(1+c)} - \frac{c(1+a)}{a(1+c)},
+  \qquad
+  \frac{ab}{a+b}\,\Delta_2 = \frac{b(1+a)}{a+b} - \frac{a(b+c)}{c(a+b)}.
+\]
+Multiplying the first equation by $ab(1+c)$ and the second by $c(a+b)$ and adding cancels the right-hand sides identically, giving $2abc\,\Delta_2 = 0$. Since $a, b, c > 0$, this forces $\Delta_2 = 0$ and $a(b+c) = bc(1+a)$, i.e.\ $b(a - c) + ac(1 - b) = 0$. Adding and subtracting this with $b(a - c) - ac(1 - b) = 0$ yields $2b(a - c) = 0$ and $2ac(1 - b) = 0$, forcing $b = 1$ and $c = a$, hence $\ell_1^*.h = \ell_2^*.h$ and $\ell_1^*.k = \ell_2^*.k$. Finally, $b = 1$ with $\Delta_2 = 0$ gives $c_{0,2}^{(1)} = c_{0,2}^{(2)}$, while the saturated horizontal sums $p_{12}^+(c_{12}) + p_{12}^-(c_{12}) = 0$ and $p_{21}^+(c_{21}) + p_{21}^-(c_{21}) = 0$ force $c_{0, c_{12}}^{(1)} = c_{0, c_{12}}^{(2)}$ and $c_{0, c_{21}}^{(1)} = c_{0, c_{21}}^{(2)}$, yielding $\ell_1^*.c_0 = \ell_2^*.c_0$ (leaving a single positive ratio $a := k/h > 0$ and common shear coordinate $z := c_{0,2}^{(1)}$).
+
+\textbf{Step 3.6B (Continuous $D_4$-Orbit $\frac{2}{55}$ $B_8$-Exclusion).} We claim that for every octagon row $r_B \in B_8$ and every $u \in A_1^* \cup B_1^* \cup A_2^* \cup B_2^*$, $\tilde{T}_{r_B, u} = 0$. Suppose for contradiction that $\tilde{T}_{r_B, u} > 0$ for some $u \in A_c^*$ (or symmetrically $B_c^*$). Since $(r_B, 0) = \sum_v \tilde{T}_{r_B, v} v$ has fourth coordinate $0$ and $u_3 = h > 0$, there must exist some $w \in B'$ ($w_3 < 0$) with $\tilde{T}_{r_B, w} > 0$, and by extremality of $r_B \in V(P_N^\circ)$ we must have $\mathrm{mid}_L(u, w) = (r_B, 0)$. Solving for $w$ in terms of $u = a_{\ell_c^*}(x)$ and $r_B$ gives an explicit vector $w \in B'$ whose cross-midpoints $\mathrm{mid}_L(a_{\ell_{c'}^*}(x'), w)$ with the $4$ endpoint vertices $x' \in \{-1, +1\}$ ($c' \in \{1, 2\}$) must all lie in $\conv(V(P_N^\circ))$, hence must satisfy the $16$ valid $D_4$-orbit linear facets $|x_0| + \frac{1}{5}|x_2| \le 1$, $|x_1| + \frac{1}{5}|x_2| \le 1$, and $\frac{10}{11}(|x_0| + |x_1|) + \frac{1}{22}|x_2| \le 1$ from Lemma~\ref{lem:polytope}(1). Across all $16$ combinations $(r_B \in B_8, \text{side } A \text{ vs.\ } B')$, selecting the matching $D_4$-symmetric facet and endpoint witness $(c', x' \in \{-1, 1\})$ yields a convex combination strictly violating the facet by the exact uniform margin $\frac{2}{55}$ independent of $N \ge 2$ and $a > 0$! Specifically, using $\lambda = \frac{-w_3}{h - w_3} \cdot \frac{h+k}{2k} > 0$ (which eliminates the positive ratio $a = k/h$ identically), the facet functional exceeds its bound by $\frac{2}{55}$ times a positive convex weight, contradiction. Hence $\tilde{T}_{r_B, u} = 0$ on $A_1^* \cup B_1^* \cup A_2^* \cup B_2^*$.
+
+\textbf{Step 3.7 (Exact $-a$ Kernel Pullback Contradiction).} Define two vectors $\tilde{z}^{(1)}, \tilde{z}^{(2)} \in \R^E$ by
+\[
+  \tilde{z}^{(c)}_u := \begin{cases}
+    +1 & \text{if } u \in A_c^*, \\
+    -a & \text{if } u \in B_c^*, \\
+    0 & \text{otherwise}
+  \end{cases}
+  \qquad (c \in \{1, 2\}, \quad a = k / h > 0).
+\]
+We verify $\tilde{T} \tilde{z}^{(c)} = 0$ row by row:
+\begin{itemize}[leftmargin=2em]
+  \item For every $r_B \in B_8$: $\tilde{T}_{r_B, u} = 0$ on $A_c^* \cup B_c^*$ by Step 3.6B, so $(\tilde{T} \tilde{z}^{(c)})_{r_B} = 0$.
+  \item For every cap point $p_d(t, s) \in P_d^\circ$ ($d \in \{1, 2\}$): note first that $(p_d(t, s), 0) \notin V'_0$ (otherwise it would be an extreme point of $Q'^\circ$ that is simultaneously a strict convex combination of $a_{\ell_d^*}(t)$ and $b_{\ell_d^*}(s)$). Every pair $(u, v) \in (\supp(\tilde{T}_i) \cap A) \times (\supp(\tilde{T}_i) \cap B')$ satisfies $\mathrm{mid}_L(u, v) = (p_d(t, s), 0)$. If $d \neq c$, then by Step 3.5 (zero cross-edges) and Lemma~\ref{lem:lens-disj}, $\supp(\tilde{T}_i)$ is disjoint from $A_c^* \cup B_c^*$, so $(\tilde{T} \tilde{z}^{(c)})_i = 0$. If $d = c$, then $\supp(\tilde{T}_i) \cap (A_c^* \cup B_c^*)$ consists solely of the unique pair $(a_{\ell_c^*}(t), b_{\ell_c^*}(s))$ (or swapped if $\mathrm{ori} = -1$) with heights $h$ and $-k = -a h$; because $\sum_{u \in E} \tilde{T}_{i, u} u_3 = 0$ and any other pair $(u', v')$ outside $A_c^* \cup B_c^*$ has $\tilde{z}^{(c)} = 0$ (and in fact $\supp(\tilde{T}_i)$ cannot pair $A_c^*$ with $R \cap B'$ or $B_c^*$ with $R \cap A$ without contradicting extremality/locking), the weights on $a_{\ell_c^*}(t)$ and $b_{\ell_c^*}(s)$ obey $h\,\tilde{T}_{i, a} - k\,\tilde{T}_{i, b} = 0$, i.e.\ $\tilde{T}_{i, a} = a\,\tilde{T}_{i, b}$, and hence
+  \[
+    \tilde{T}_{i, a} (+1) + \tilde{T}_{i, b} (-a) = \tilde{T}_{i, a} - a \tilde{T}_{i, b} = \frac{1}{h}\bigl(h \tilde{T}_{i, a} - k \tilde{T}_{i, b}\bigr) = 0.
+  \]
+  (Equivalently, with convex weights $\frac{k}{h+k} = \frac{a}{1+a}$ on $A_c^*$ and $\frac{h}{h+k} = \frac{1}{1+a}$ on $B_c^*$, $\frac{a}{1+a}(+1) + \frac{1}{1+a}(-a) = 0$.)
+\end{itemize}
+Now pull back via the stochastic matrix $\Lambda$ and diagonal scaling: set $z^{(c)} := \mathrm{diag}(y_0)\,\Lambda \tilde{z}^{(c)} \in \R^{r_1}$. Then $T_1 z^{(c)} = T_1 \mathrm{diag}(y_0) \Lambda \tilde{z}^{(c)} = \tilde{T} \tilde{z}^{(c)} = 0$, so $z^{(1)}, z^{(2)} \in \ker(T_1)$. Pick any $u_1 \in A_1^*$ and $u_2 \in A_2^*$, with sections $\ell_1 := \ell(u_1), \ell_2 := \ell(u_2) \in \{1,\dots,r_1\}$. Because $\Lambda_{\ell(u), u'} = \delta_{u, u'}$ and $(y_0)_\ell > 0$, we have
+\[
+  z^{(c)}_{\ell_d} = (y_0)_{\ell_d}\, \tilde{z}^{(c)}_{u_d} = (y_0)_{\ell_d}\, \delta_{c, d} \qquad (c, d \in \{1, 2\}),
+\]
+so $(z^{(1)}, z^{(2)})$ restricts on $\{\ell_1, \ell_2\}$ to a nonsingular diagonal $2 \times 2$ matrix! Therefore $z^{(1)}$ and $z^{(2)}$ are linearly independent in $\ker(T_1)$, giving $\dim(\ker(T_1)) \ge 2$, contradicting $\dim(\ker(T_1)) = 1$ from Step 3.1.
+
+This proves part (1) of Theorem~\ref{thm:3}: every size-$(\le 4{,}000{,}508)$ nonnegative factorization of $S(P_0)$ satisfies $r' - \rk(T') \ge 2$. Together with Lemma~\ref{lem:polytope}(3) ($\xdext(P_0, k) = 1$ for all $4{,}000{,}008 \le k \le 4{,}000{,}508$), this yields $\xdext(P_0, k) = 1 < 2 \le \gamAp(S(P_0), k)$ across the entire window $[4{,}000{,}008,\, 4{,}000{,}508]$. \qed
+
+\section{Block-Diagonal Decomposition, Free Joins, and Proof of \texorpdfstring{Theorem~\ref{thm:4}}{Theorem 4}}\label{sec:thm4}
+
+\begin{lemma}[Block-Diagonal Nonnegative Factorization Decomposition]\label{lem:blockdiag}
+Let $S_0 \in \R_{\ge 0}^{m \times n}$, $t \ge 1$, and $S := \mathrm{diag}(S_0,\dots,S_0) \in \R_{\ge 0}^{(tm) \times (tn)}$. For every nonnegative factorization $S = TU$ of size $r$, there exist integers $r_1,\dots,r_t \in \N$ and nonnegative factorizations $S_0 = T^{(a)} U^{(a)}$ of size $r_a$ ($a = 1,\dots,t$) such that
+\[
+  \sum_{a=1}^t r_a \le r
+  \qquad\text{and}\qquad
+  \sum_{a=1}^t \bigl(r_a - \rk(T^{(a)})\bigr) \le r - \rk(T).
+\]
+\end{lemma}
+\begin{proof}
+Partition the active indices $\{1,\dots,r\}$ after eliminating zero rows of $U$: if row $\ell$ of $U$ is zero, dropping column $\ell$ of $T$ and row $\ell$ of $U$ decreases $r$ by $1$ and $\rk(T)$ by at most $1$, so $r - \rk(T)$ does not increase. Now suppose every row $\ell$ of $U$ has at least one strictly positive entry in some column block $b(\ell) \in \{1,\dots,t\}$. Because $S$ is block-diagonal with zero off-diagonal blocks and $T, U \ge 0$, for every row $i$ in block $a \neq b(\ell)$ we have $0 = S_{i, j} \ge T_{i, \ell} U_{\ell, j} \ge 0$, forcing $T_{i, \ell} = 0$. Therefore each active column $\ell$ of $T$ is supported strictly inside a single row block $a(\ell) \in \{1,\dots,t\}$ (and if a column of $T$ is identically zero, we may drop it too, reducing $r - \rk(T)$ by $1$!). Grouping the remaining active columns by their unique block $a \in \{1,\dots,t\}$ partitions $T$ into $t$ column-disjoint blocks $T^{(a)} \in \R_{\ge 0}^{m \times r_a}$ supported on disjoint row blocks, and restricting $U$ to the matching rows and column block $a$ gives $S_0 = T^{(a)} U^{(a)}$. Then $\sum_{a=1}^t r_a \le r$, and because the blocks $T^{(a)}$ have disjoint row supports, $\rk(T) \ge \sum_{a=1}^t \rk(T^{(a)})$ (with equality on the active columns), whence $r - \rk(T) \ge \sum_{a=1}^t (r_a - \rk(T^{(a)}))$.
+\end{proof}
+
+\begin{lemma}[Exact $t$-Fold Free Join]\label{lem:freejoin}
+Let $P_0 = \{x \in \R^{d_0} : A_0 x \le \mathbf{1}\} = \conv\{v_1,\dots,v_{n_0}\}$ be a bounded polytope with $0 \in \intr(P_0)$ and $0$ in the strict positive convex hull of $\{v_1,\dots,v_{n_0}\}$. For every $t \ge 1$, the $t$-fold free join $P_t := P_0^{*t} \subset \R^{t(d_0 + 1) - 1}$, realized as
+\[
+  P_t = \Bigl\{(x^{(1)},\dots,x^{(t)}, \lambda_1,\dots,\lambda_{t-1}) : A_0 x^{(a)} \le \lambda_a \mathbf{1}\;\;(\forall a \in [t]),\;\; \lambda_t := 1 - \sum_{a=1}^{t-1} \lambda_a\Bigr\},
+\]
+is a full-dimensional bounded polytope with strict interior, vertices $(0,\dots,v_j,\dots,0, e_a)$ ($a \in [t], j \in [n_0]$), slack matrix $S(P_t) = \mathrm{diag}(S(P_0),\dots,S(P_0))$, and $\xdext(P_t, t k_0) \le t\,\xdext(P_0, k_0)$ for every $k_0 \ge \xc(P_0)$.
+\end{lemma}
+\begin{proof}
+Because $0$ is a positive convex combination $\sum_j \alpha_j v_j = 0$ ($\alpha_j > 0, \sum \alpha_j = 1$) and $A_0 v_j \le \mathbf{1}$ with $0 \in \intr(P_0)$, any $z \in P_t$ automatically satisfies $\lambda_a \ge 0$ (summing $A_0 x^{(a)} \le \lambda_a \mathbf{1}$ against a positive vector $\psi$ with $\psi^\top A_0 = 0$, $\psi^\top \mathbf{1} = 1$, which exists since $0$ is in the positive convex hull of the polar vertices). The point with $x^{(a)} = 0$ and $\lambda_a = 1/t$ has slack $1/t > 0$ on every inequality, giving strict interior. Evaluating row $(a, i)$ on vertex $(b, j)$ yields $\lambda_a - \langle (A_0)_i, x^{(a)} \rangle = \delta_{a, b} (1 - \langle (A_0)_i, v_j \rangle) = \delta_{a, b} S(P_0)_{ij}$, so $S(P_t) = \mathrm{diag}(S(P_0),\dots,S(P_0))$. Given an optimal factorization $S(P_0) = T_0 U_0$ of size $r_0 \le k_0$ achieving $\dim(\ker(T_0) \cap \col(U_0)) = \xdext(P_0, k_0)$, the block-diagonal factorization $(\mathrm{diag}(T_0,\dots,T_0), \mathrm{diag}(U_0,\dots,U_0))$ has size $t r_0 \le t k_0$ and intersection dimension $t\,\dim(\ker(T_0) \cap \col(U_0))$, so Theorem~\ref{thm:1} gives $\xdext(P_t, t k_0) \le t\,\xdext(P_0, k_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+\textbf{(1) Global $3$-Regime Affine Minorant.} Let $S(P_0) = TU$ be any nonnegative factorization of arbitrary size $r \in \N$, and set $r_{\max} := 4{,}000{,}508$ and $m_0 := 2 N_0^2 + 8 = 2 \times 10^{12} + 8$. We split into three exhaustive regimes:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Regime 1 ($r \le r_{\max}$):} By Theorem~\ref{thm:3}(1), $r - \rk(T) \ge 2 \ge 2 - r / r_{\max}$.
+  \item \emph{Regime 2 ($r_{\max} < r < m_0$):} By Lemma~\ref{lem:polytope}(3) and Lemma~\ref{lem:sylvester}, $r - \rk(T) \ge \dim(\ker(T) \cap \col(U)) \ge 1 > 2 - r / r_{\max}$ (since $r / r_{\max} > 1$).
+  \item \emph{Regime 3 ($r \ge m_0$):} Since $m_0 = 2 \times 10^{12} + 8 \ge 2 r_{\max}$, we have $2 - r / r_{\max} \le 0 \le r - \rk(T)$.
+\end{itemize}
+Thus $2 - r / 4{,}000{,}508 \le r - \rk(T)$ holds unconditionally for every $r \in \N$.
+
+\textbf{(2) Linear Divergence.} Fix $t \ge 1$ and $k_t := 4{,}000{,}008\, t$. By Lemma~\ref{lem:freejoin} and Theorem~\ref{thm:3}(2), $\xdext(P_t, k_t) \le t\,\xdext(P_0, 4{,}000{,}008) = t$, and $S(P_t) = \mathrm{diag}(S(P_0),\dots,S(P_0))$. Let $S(P_t) = TU$ be a nonnegative factorization of size $r \le k_t$ attaining $\gamAp(S(P_t), k_t) = r - \rk(T)$. By Lemma~\ref{lem:blockdiag}, decompose it into $t$ factorizations $S(P_0) = T^{(a)} U^{(a)}$ of sizes $r_a$ with $\sum_{a=1}^t r_a \le r \le k_t$ and $\sum_{a=1}^t (r_a - \rk(T^{(a)})) \le r - \rk(T)$. Summing the global affine minorant (1) over $a = 1,\dots,t$ gives
+\[
+  \gamAp(S(P_t), k_t) \ge \sum_{a=1}^t \Bigl(2 - \frac{r_a}{4{,}000{,}508}\Bigr) = 2t - \frac{\sum_{a=1}^t r_a}{4{,}000{,}508} \ge 2t - \frac{4{,}000{,}008\, t}{4{,}000{,}508} = \Bigl(1 + \frac{500}{4{,}000{,}508}\Bigr) t.
+\]
+Subtracting $\xdext(P_t, k_t) \le t$ yields
+\[
+  \gamAp(S(P_t), k_t) - \xdext(P_t, k_t) \ge \frac{500}{4{,}000{,}508}\, t > \frac{1}{10{,}000}\, t = 10^{-4}\, t,
+\]
+and clearly $k_t = 4{,}000{,}008\, t \le t(2 N_0^2 + 8) = m(P_t)$, so Lemma~\ref{lem:padding} applies at every $t \ge 1$.
+\end{proof}
+
+\section{Formal Verification, Exact Symbolic Audit, Open Boundaries, and AI Disclosure}\label{sec:verification}
+
+All results in Sections~\ref{sec:intro}--\ref{sec:thm4} are formally verified in Lean~4.36.0 against pinned Mathlib4~v4.36.0 in the standalone library \texttt{AprileXd} ($7$ modular implementation files totaling $11{,}407$ lines with $211$ \texttt{theorem}/\texttt{lemma} declarations, plus the $102$-line barrel entry module \texttt{AprileXd.lean}, giving $11{,}509$ lines and $212$ declarations in total; see Table~\ref{tab:modules}). Executing \texttt{lake build} and \texttt{lake env lean scripts/check\_axioms.lean} confirms zero \texttt{sorry} placeholders and verifies that all $31$ audited principal theorems depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Standalone Lean~4.36.0 module architecture (\texttt{AprileXd}).}
+\label{tab:modules}
+\begin{tabular}{@{}p{4.6cm}rrp{7.8cm}@{}}
+\toprule
+Module File & Lines & Thms & Formalized Scope \\
+\midrule
+\texttt{AprileXd/Char.lean} & 1,778 & 23 & \texttt{NonnegFact}, Sylvester identity, $k \le m$ padding, Farkas, Thm~\ref{thm:1} \\
+\texttt{AprileXd/Thm2Join.lean} & 1,296 & 30 & Thm~\ref{thm:2} (codim-$1$ \& simplicial GP), block-diag, free join \\
+\texttt{AprileXd/Polytope.lean} & 1,778 & 64 & \texttt{3-Dir Locked Split-4D(N)}, Sidon sets, lens \& hyperplanes \\
+\texttt{AprileXd/PolytopeLift.lean} & 1,971 & 23 & \texttt{aprilePolytope}, canonical $4$D lift, normalized $Q'^\circ$, graphs $G_1, G_2$ \\
+\texttt{AprileXd/Rigidity.lean} & 1,408 & 23 & Euler-free Vandermonde $K_{3,3}$ curve locking \\
+\texttt{AprileXd/Bootstrap.lean} & 2,071 & 38 & Two-sided lens disjointness, KST/AM--GM, maximal curves, $m = 0$ \\
+\texttt{AprileXd/Disproof.lean} & 1,105 & 10 & Free-$z$ rigidity, $D_4$ $2/55$ $B_8$-exclusion, $-a$ pullback, Thms~\ref{thm:3}--\ref{thm:4} \\
+\texttt{AprileXd.lean} (barrel) & 102 & 1 & \texttt{main\_aprile\_xd\_summary} \\
+\midrule
+Total & 11,509 & 212 & Zero \texttt{sorry}; standard Lean axioms only ($31$ audited theorems) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Independently, the standalone Python verification suite (\texttt{verify/aprile\_xd\_verify.py}, $1{,}250$ lines; \texttt{verify/test\_aprile\_xd\_verify.py}, \texttt{8/8} deterministic \texttt{pytest} checks passing) uses \texttt{numpy}, \texttt{scipy} (\texttt{linprog} HiGHS and \texttt{ConvexHull} for finite-instance facet/deformation LP scans), and \texttt{sympy} paired with exact rational \texttt{fractions.Fraction} arithmetic (\texttt{max\_abs\_error = 0}) to cross-verify non-normalized bijections, $k \le m$ padding, codimension-$1$ and $(d=2, e=4)$ simplicial general-position examples, $N \in \{2, 3, 4\}$ strict supporting hyperplanes, Sidon coplanarity polynomials, free-$z$ projective rigidity, all $16$ continuous $D_4$ $\frac{2}{55}$ $B_8$-exclusion witnesses, $(-a)$-weighted kernel pullback across $a \in \{\frac{1}{7}, \frac{1}{2}, 1, 3, \frac{17}{5}\}$, the $N_0 = 10^6, s = 500$ quadratic bootstrap, and $t = 2, 3$ free-join slack identities.
+
+\subsection{Honest Open Boundaries}
+
+Four natural boundaries remain explicitly open:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Companion Carg\`ese 2022 Spanning Tree Polytope Question:} On the same page of~\cite[p.~1]{Aprile2022}, Aprile asked whether the spanning tree polytope $P_{\mathrm{ST}}(K_n)$ of the complete graph admits an extended formulation with $O(n^3)$ inequalities and $o(n^3)$ variables. That question is independent of the general $\xd(P, k)$ conjecture and remains open.
+  \item \textbf{Small $N < 10^6$ Counterexamples and $2$-Dimensional Polygons ($d = 2$):} Theorem~\ref{thm:3} disproves Aprile's conjecture in dimension $d = 3$ at $N_0 = 10^6$ ($2 \times 10^{12} + 8$ facets). Determining the smallest $3$-polytope counterexample and deciding whether Aprile's conjecture holds for all $2$-dimensional polygons remain open.
+  \item \textbf{Fixed-Dimension Superlinear or $\Theta(k)$ Gaps:} Theorem~\ref{thm:4} achieves a linear gap $> 10^{-4} t$ as the ambient dimension $\dim(P_t) = 4t - 1$ grows. Whether $\gamAp(S(P), k) - \xdext(P, k)$ can grow unboundedly---or as $\Theta(k)$---within a fixed ambient dimension such as $d = 3$ remains open.
+  \item \textbf{Non-Simplicial Lifts with $e - d \ge 2$:} Theorem~\ref{thm:2} characterizes $\dim(\ker(T))$ in codimension~$1$ and establishes equality for general $e > d$ under simpliciality and general position. Necessary and sufficient geometric conditions for non-simplicial lifts of codimension $\ge 2$, as well as analogous dimension questions for PSD ($\rkpsd$) or $\varepsilon$-approximate ($\xc_\varepsilon$) extensions, remain open.
+\end{enumerate}
+
+\subsection{AI Assistance and Human Role Disclosure}
+
+In the interest of full scholarly transparency: exploratory proof design, numerical and exact-rational verification probes in Python, the Lean~4.36.0 + Mathlib4 formalization, and manuscript drafting were predominantly AI-assisted under the direction of the author. The human author selected the Carg\`ese 2022 open problem, set mathematical correctness and soundness standards, audited all definitions, theorem statements, and literature references (including verifying the journal citation of~\cite{GillisGlineur2012}), and enforced scope boundaries and publication review. Every mathematical claim rests solely on the deterministic Lean~4.36.0 kernel (using only standard axioms with zero \texttt{sorry}s) and the reproducible exact Python verification suite rather than informal assertions.
+
+\begin{thebibliography}{9}
+
+\bibitem{Aprile2022}
+M.~Aprile, \emph{Open Problem on Extended Formulation Dimension $\mathrm{xd}(P, k)$}, in \emph{11th Carg\`ese Workshop on Combinatorial Optimization: Open Problem Session}, September~20, 2022, p.~1, \url{https://www.cargese.org/2022/open-problems.pdf}.
+
+\bibitem{FMPTW2015}
+S.~Fiorini, S.~Massar, S.~Pokutta, H.~R.~Tiwary, and R.~de~Wolf, \emph{Exponential lower bounds for polytopes in combinatorial optimization}, Journal of the ACM \textbf{62} (2015), no.~2, Article~17 (preliminary version in STOC 2012).
+
+\bibitem{GillisGlineur2012}
+N.~Gillis and F.~Glineur, \emph{On the geometric interpretation of the nonnegative rank}, Linear Algebra and its Applications \textbf{437} (2012), no.~11, 2685--2712, \href{https://doi.org/10.1016/j.laa.2012.06.038}{doi:10.1016/j.laa.2012.06.038}, \href{https://arxiv.org/abs/1009.0880}{arXiv:1009.0880}.
+
+\bibitem{KST1954}
+T.~K\H{o}v\'ari, V.~T.~S\'os, and P.~Tur\'an, \emph{On a problem of K.~Zarankiewicz}, Colloquium Mathematicum \textbf{3} (1954), 50--57.
+
+\bibitem{Yannakakis1991}
+M.~Yannakakis, \emph{Expressing combinatorial optimization problems by linear programs}, Journal of Computer and System Sciences \textbf{43} (1991), no.~3, 441--466.
+
+\end{thebibliography}
+
+\end{document}

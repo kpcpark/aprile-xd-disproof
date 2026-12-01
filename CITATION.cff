@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, symbolic/rational verifier, or manuscript, please cite it using these metadata."
+type: software
+title: "Disproof and Exact Algebraic Characterization of Aprile's Extended Formulation Dimension Conjecture"
+version: "1.0.0"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24710808"
+authors:
+  - family-names: "Lee"
+    given-names: "Yoon-Jong"
+    affiliation: "Independent Researcher"
+    email: "kpclee22@gmail.com"
+license: MIT
+repository-code: "https://github.com/kpcpark/aprile-xd-disproof"
+url: "https://github.com/kpcpark/aprile-xd-disproof"
+keywords:
+  - extended formulations
+  - extension complexity
+  - nonnegative rank
+  - polytope dimension
+  - combinatorial optimization
+  - Lean 4
+  - Mathlib4
+references:
+  - type: conference-paper
+    title: "11th Cargese Workshop on Combinatorial Optimization: Open Problem Session (Extended Formulation Dimension xd(P, k), p. 1)"
+    authors:
+      - family-names: "Aprile"
+        given-names: "Manuel"
+    year: 2022
+    url: "https://www.cargese.org/2022/open-problems.pdf"
